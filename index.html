@@ -16,7 +16,7 @@
     --border: #1e293b;
     --accent: #38bdf8;
     --green: #10b981;
-    --amber: #f59e0b;
+    --red: #ef4444;
     --text: #f8fafc;
     --muted: #94a3b8;
   }
@@ -43,7 +43,6 @@
   }
   .title h1 { font-size: 20px; font-weight: 800; color: var(--accent); letter-spacing: 0.4px; }
   .title span { font-size: 12px; color: var(--muted); }
-  .badges { display: flex; gap: 10px; align-items: center; }
   .pill {
     padding: 6px 14px;
     border-radius: 999px;
@@ -81,7 +80,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
@@ -159,6 +158,35 @@
     margin-top: 8px;
   }
 
+  /* Camera Mode Switcher */
+  .cam-modes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .mode-btn {
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+    background: #0b111e;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .mode-btn.active-live {
+    background: rgba(239, 68, 68, 0.15);
+    border-color: var(--red);
+    color: #fca5a5;
+  }
+  .mode-btn.active-snap {
+    background: rgba(56, 189, 248, 0.15);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
   /* Camera Box */
   .cam-box {
     position: relative;
@@ -184,17 +212,31 @@
     border-radius: 10px;
     display: flex;
     justify-content: space-between;
+    align-items: center;
     font-size: 11px;
     color: #cbd5e1;
   }
+  .cam-tools {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
   .tool-btn {
+    flex: 1;
     background: #1e293b;
     color: #e2e8f0;
     border: 1px solid #334155;
-    padding: 5px 10px;
-    border-radius: 8px;
-    font-size: 11px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
     cursor: pointer;
+  }
+  .tool-btn:active { background: #334155; }
+  .btn-capture {
+    background: rgba(56, 189, 248, 0.15);
+    border-color: var(--accent);
+    color: var(--accent);
   }
 
   /* Bottom Action Buttons */
@@ -246,11 +288,9 @@
       <h1>CARRIER VECTOR COMMAND CENTER</h1>
       <span id="liveClock">Loading clock...</span>
     </div>
-    <div class="badges">
-      <div class="pill" id="statusPill">
-        <div class="dot"></div>
-        <span id="statusText">CONNECTING...</span>
-      </div>
+    <div class="pill" id="statusPill">
+      <div class="dot"></div>
+      <span id="statusText">CONNECTING...</span>
     </div>
   </div>
 
@@ -302,28 +342,32 @@
       </div>
     </div>
 
-    <!-- Right Column: Live Camera -->
+    <!-- Right Column: Dual-Mode Camera -->
     <div class="card">
       <div>
         <div class="card-head">
-          <span>Reefer Display Live Cam (172.20.10.6)</span>
-          <div>
-            <button class="tool-btn" onclick="rotateCam()">Rotate 180°</button>
-            <button class="tool-btn" onclick="reloadCam()">Reconnect</button>
-          </div>
+          <span>Reefer Panel Camera</span>
+          <span>172.20.10.6</span>
+        </div>
+
+        <!-- Two Mode Buttons: Live vs Snapshot -->
+        <div class="cam-modes">
+          <button id="btnLiveMode" class="mode-btn" onclick="setCameraMode('live')">🔴 Live Video</button>
+          <button id="btnSnapMode" class="mode-btn active-snap" onclick="setCameraMode('snapshot')">📸 Snapshot (Eco)</button>
         </div>
 
         <div class="cam-box">
-          <img id="camFeed" src="http://172.20.10.6/stream" alt="Waiting for ESP32-WROVER Camera..."/>
+          <img id="camFeed" src="http://172.20.10.6/capture" alt="Waiting for ESP32-WROVER Camera..."/>
           <div class="cam-hud">
-            <span>LIVE MJPEG STREAM</span>
+            <span id="camBadge">MODE: SNAPSHOT (ECO)</span>
             <span id="camClock">--:--:--</span>
           </div>
         </div>
       </div>
 
-      <div style="margin-top:12px; font-size:12px; color:var(--muted); background:#090e17; padding:12px; border-radius:12px; border:1px solid var(--border);">
-        📌 <strong>Tip:</strong> Add this GitHub page to your iPad Home Screen (Share → Add to Home Screen) for full-screen app experience.
+      <div class="cam-tools">
+        <button class="tool-btn btn-capture" onclick="takeSnapshot()">📷 Take Photo Now</button>
+        <button class="tool-btn" onclick="rotateCam()">🔄 Rotate 180°</button>
       </div>
     </div>
   </div>
@@ -332,7 +376,7 @@
   <div class="actions">
     <button class="btn-big btn-send" onclick="triggerReport(true)">
       <span>📤 Send Report Now (Manual)</span>
-      <small>Save Panel Snapshot + Open Formatted WhatsApp</small>
+      <small>Capture Photo + Open Formatted WhatsApp</small>
     </button>
 
     <button class="btn-big btn-auto" id="autoBtn" onclick="toggleAuto()">
@@ -352,6 +396,7 @@
   let currentStatus = "IN RANGE";
   let lat = null, lon = null;
   let rotated = false;
+  let camMode = "snapshot"; // Default to Eco Snapshot mode
   let autoActive = false;
   let autoInterval = null, countInterval = null, nextTime = 0;
 
@@ -361,6 +406,37 @@
     attribution: '&copy; OpenStreetMap'
   }).addTo(map);
   const marker = L.marker([43.6532, -79.3832]).addTo(map);
+
+  // Switch between Live Video and Snapshot Mode
+  function setCameraMode(mode) {
+    camMode = mode;
+    const img = document.getElementById('camFeed');
+    const btnLive = document.getElementById('btnLiveMode');
+    const btnSnap = document.getElementById('btnSnapMode');
+    const badge = document.getElementById('camBadge');
+
+    if (mode === 'live') {
+      btnLive.classList.add('active-live');
+      btnSnap.classList.remove('active-snap');
+      badge.innerText = "MODE: LIVE STREAMING";
+      img.src = `${CAM_IP}/stream?t=${Date.now()}`;
+    } else {
+      btnSnap.classList.add('active-snap');
+      btnLive.classList.remove('active-live');
+      badge.innerText = "MODE: SNAPSHOT (ECO)";
+      img.src = `${CAM_IP}/capture?t=${Date.now()}`;
+    }
+  }
+
+  // Capture a fresh still photo immediately
+  function takeSnapshot() {
+    setCameraMode('snapshot');
+  }
+
+  function rotateCam() {
+    rotated = !rotated;
+    document.getElementById('camFeed').style.transform = rotated ? "rotate(180deg)" : "rotate(0deg)";
+  }
 
   // Fetch Temp & Humidity
   function updateTelemetry() {
@@ -406,15 +482,6 @@
     fetch(`${TEMP_IP}/set?val=${currentSet.toFixed(1)}`);
   }
 
-  function rotateCam() {
-    rotated = !rotated;
-    document.getElementById('camFeed').style.transform = rotated ? "rotate(180deg)" : "rotate(0deg)";
-  }
-
-  function reloadCam() {
-    document.getElementById('camFeed').src = `${CAM_IP}/stream?t=${Date.now()}`;
-  }
-
   // GPS Watcher
   if ("geolocation" in navigator) {
     navigator.geolocation.watchPosition(pos => {
@@ -445,11 +512,16 @@
     const mapLink = (lat && lon) ? `https://maps.google.com/?q=${lat},${lon}` : "GPS Unavailable";
 
     if (saveImage) {
-      fetch(`${CAM_IP}/capture`)
+      fetch(`${CAM_IP}/capture?t=${Date.now()}`)
         .then(r => r.blob())
         .then(blob => {
+          const url = URL.createObjectURL(blob);
+          // Update preview if in snapshot mode
+          if (camMode === 'snapshot') {
+            document.getElementById('camFeed').src = url;
+          }
           const link = document.createElement('a');
-          link.href = URL.createObjectURL(blob);
+          link.href = url;
           link.download = `Carrier_Report_${now.getHours()}_${now.getMinutes()}.jpg`;
           document.body.appendChild(link);
           link.click();
