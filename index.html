@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Carrier Live">
+<title>Carrier Vector Telemetry Pro</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  :root {
+    --bg: #060910;
+    --card: #0f1623;
+    --border: #1e293b;
+    --accent: #38bdf8;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    padding: 16px;
+    min-height: 100vh;
+  }
+  .app { max-width: 1100px; margin: 0 auto; }
+
+  /* Header */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 14px 20px;
+    border-radius: 18px;
+    margin-bottom: 16px;
+  }
+  .title h1 { font-size: 20px; font-weight: 800; color: var(--accent); letter-spacing: 0.4px; }
+  .title span { font-size: 12px; color: var(--muted); }
+  .badges { display: flex; gap: 10px; align-items: center; }
+  .pill {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid var(--green);
+    color: var(--green);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: blink 1.4s infinite; }
+  @keyframes blink { 50% { opacity: 0.3; } }
+
+  /* Grid Layout */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--muted);
+  }
+
+  /* LCD Screen */
+  .lcd {
+    background: linear-gradient(155deg, #0d2b1e, #081a12);
+    border: 2px solid #1b4d36;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 14px;
+    box-shadow: inset 0 0 28px rgba(0,0,0,0.65);
+  }
+  .lcd-main { display: flex; justify-content: space-between; align-items: center; }
+  .temp-num {
+    font-family: "SF Mono", "Courier New", monospace;
+    font-size: 56px;
+    font-weight: 800;
+    color: #ecfdf5;
+    text-shadow: 0 0 14px rgba(16,185,129,0.45);
+  }
+  .lcd-sub {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed #235c42;
+  }
+  .sub-item { background: rgba(0,0,0,0.3); padding: 10px 12px; border-radius: 10px; }
+  .sub-item small { display: block; font-size: 11px; color: #6ee7b7; text-transform: uppercase; }
+  .sub-item strong { font-size: 20px; font-family: "SF Mono", monospace; color: #fff; }
+
+  /* Setpoint Bar */
+  .set-control {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #090e17;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+  .btn-step {
+    background: #1e293b;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    width: 42px;
+    height: 36px;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 6px;
+  }
+  .btn-step:active { background: var(--accent); color: #000; }
+
+  /* Live Map */
+  #map {
+    width: 100%;
+    height: 175px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    z-index: 1;
+  }
+  .gps-bar {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  /* Camera Box */
+  .cam-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: #04070d;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #263345;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cam-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+  .cam-hud {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    background: rgba(6, 9, 16, 0.78);
+    backdrop-filter: blur(8px);
+    padding: 8px 12px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #cbd5e1;
+  }
+  .tool-btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    cursor: pointer;
+  }
+
+  /* Bottom Action Buttons */
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .btn-big {
+    padding: 16px 20px;
+    border-radius: 16px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 16px;
+    font-weight: 800;
+    transition: transform 0.15s;
+  }
+  .btn-big:active { transform: scale(0.98); }
+  .btn-big small { font-size: 12px; font-weight: 400; opacity: 0.9; }
+
+  .btn-send {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.25);
+  }
+  .btn-auto {
+    background: #111827;
+    color: var(--text);
+    border: 2px solid #334155;
+  }
+  .btn-auto.on {
+    background: rgba(56, 189, 248, 0.15);
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: 0 8px 24px rgba(56, 189, 248, 0.2);
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- Top Bar -->
+  <div class="header">
+    <div class="title">
+      <h1>CARRIER VECTOR COMMAND CENTER</h1>
+      <span id="liveClock">Loading clock...</span>
+    </div>
+    <div class="badges">
+      <div class="pill" id="statusPill">
+        <div class="dot"></div>
+        <span id="statusText">CONNECTING...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Grid -->
+  <div class="grid">
+    <!-- Left Column: Telemetry + Live Map -->
+    <div class="card">
+      <div>
+        <div class="card-head">
+          <span>Reefer Box Telemetry</span>
+          <span>172.20.10.5</span>
+        </div>
+
+        <div class="lcd">
+          <div class="lcd-main">
+            <div>
+              <div style="font-size:12px; color:#6ee7b7; text-transform:uppercase;">Return Air Temp</div>
+              <div style="font-size:11px; color:#34d399; margin-top:4px;">SENSOR: DHT11-CH1</div>
+            </div>
+            <div class="temp-num"><span id="tempVal">--.-</span><span style="font-size:28px;">°C</span></div>
+          </div>
+          <div class="lcd-sub">
+            <div class="sub-item">
+              <small>Setpoint</small>
+              <strong><span id="setVal">20.0</span> °C</strong>
+            </div>
+            <div class="sub-item">
+              <small>Humidity</small>
+              <strong><span id="humVal">--</span> %</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="set-control">
+          <span style="font-size:13px; font-weight:600; color:#cbd5e1;">Adjust Setpoint:</span>
+          <div>
+            <button class="btn-step" onclick="changeSet(-1)">-</button>
+            <button class="btn-step" onclick="changeSet(1)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div id="map"></div>
+        <div class="gps-bar">
+          <span id="gpsText">Acquiring iPad GPS...</span>
+          <a id="gmapHref" href="#" target="_blank" style="color:var(--accent); text-decoration:none; font-weight:600;">Open Google Maps ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Live Camera -->
+    <div class="card">
+      <div>
+        <div class="card-head">
+          <span>Reefer Display Live Cam (172.20.10.6)</span>
+          <div>
+            <button class="tool-btn" onclick="rotateCam()">Rotate 180°</button>
+            <button class="tool-btn" onclick="reloadCam()">Reconnect</button>
+          </div>
+        </div>
+
+        <div class="cam-box">
+          <img id="camFeed" src="http://172.20.10.6/stream" alt="Waiting for ESP32-WROVER Camera..."/>
+          <div class="cam-hud">
+            <span>LIVE MJPEG STREAM</span>
+            <span id="camClock">--:--:--</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px; font-size:12px; color:var(--muted); background:#090e17; padding:12px; border-radius:12px; border:1px solid var(--border);">
+        📌 <strong>Tip:</strong> Add this GitHub page to your iPad Home Screen (Share → Add to Home Screen) for full-screen app experience.
+      </div>
+    </div>
+  </div>
+
+  <!-- WhatsApp Buttons -->
+  <div class="actions">
+    <button class="btn-big btn-send" onclick="triggerReport(true)">
+      <span>📤 Send Report Now (Manual)</span>
+      <small>Save Panel Snapshot + Open Formatted WhatsApp</small>
+    </button>
+
+    <button class="btn-big btn-auto" id="autoBtn" onclick="toggleAuto()">
+      <span id="autoLabel">⏱ Auto Report (2H): OFF</span>
+      <small id="autoSub">Tap to enable automatic 2-hour reporting</small>
+    </button>
+  </div>
+</div>
+
+<script>
+  const TEMP_IP = "http://172.20.10.5";
+  const CAM_IP  = "http://172.20.10.6";
+
+  let currentTemp = "--.-";
+  let currentHum = "--";
+  let currentSet = 20.0;
+  let currentStatus = "IN RANGE";
+  let lat = null, lon = null;
+  let rotated = false;
+  let autoActive = false;
+  let autoInterval = null, countInterval = null, nextTime = 0;
+
+  // Initialize Leaflet Map
+  const map = L.map('map').setView([43.6532, -79.3832], 13);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; OpenStreetMap'
+  }).addTo(map);
+  const marker = L.marker([43.6532, -79.3832]).addTo(map);
+
+  // Fetch Temp & Humidity
+  function updateTelemetry() {
+    fetch(`${TEMP_IP}/data`)
+      .then(r => r.json())
+      .then(data => {
+        currentTemp = data.temp;
+        currentHum = data.hum;
+        currentSet = parseFloat(data.set);
+
+        document.getElementById('tempVal').innerText = currentTemp;
+        document.getElementById('humVal').innerText = currentHum;
+        document.getElementById('setVal').innerText = currentSet.toFixed(1);
+
+        const t = parseFloat(currentTemp);
+        const pill = document.getElementById('statusPill');
+        const txt = document.getElementById('statusText');
+
+        if (!isNaN(t)) {
+          if (t > currentSet + 1.0) {
+            currentStatus = "COOLING ON";
+            txt.innerText = currentStatus;
+            pill.style.color = "#38bdf8";
+            pill.style.borderColor = "#38bdf8";
+            pill.style.background = "rgba(56,189,248,0.12)";
+          } else {
+            currentStatus = "IN RANGE";
+            txt.innerText = currentStatus;
+            pill.style.color = "#10b981";
+            pill.style.borderColor = "#10b981";
+            pill.style.background = "rgba(16,185,129,0.12)";
+          }
+        }
+      })
+      .catch(() => {
+        document.getElementById('statusText').innerText = "SENSOR OFFLINE";
+      });
+  }
+
+  function changeSet(delta) {
+    currentSet += delta;
+    document.getElementById('setVal').innerText = currentSet.toFixed(1);
+    fetch(`${TEMP_IP}/set?val=${currentSet.toFixed(1)}`);
+  }
+
+  function rotateCam() {
+    rotated = !rotated;
+    document.getElementById('camFeed').style.transform = rotated ? "rotate(180deg)" : "rotate(0deg)";
+  }
+
+  function reloadCam() {
+    document.getElementById('camFeed').src = `${CAM_IP}/stream?t=${Date.now()}`;
+  }
+
+  // GPS Watcher
+  if ("geolocation" in navigator) {
+    navigator.geolocation.watchPosition(pos => {
+      lat = pos.coords.latitude.toFixed(6);
+      lon = pos.coords.longitude.toFixed(6);
+      document.getElementById('gpsText').innerText = `GPS: ${lat}, ${lon}`;
+      const gUrl = `https://maps.google.com/?q=${lat},${lon}`;
+      document.getElementById('gmapHref').href = gUrl;
+      map.setView([lat, lon], 15);
+      marker.setLatLng([lat, lon]);
+    }, () => {
+      document.getElementById('gpsText').innerText = "GPS Permission Needed";
+    }, { enableHighAccuracy: true });
+  }
+
+  // Clock
+  setInterval(() => {
+    const now = new Date();
+    const str = now.toLocaleDateString('en-CA') + " " + now.toLocaleTimeString('en-GB');
+    document.getElementById('liveClock').innerText = str;
+    document.getElementById('camClock').innerText = now.toLocaleTimeString('en-GB');
+  }, 1000);
+
+  // WhatsApp Report Generator
+  function triggerReport(saveImage) {
+    const now = new Date();
+    const timeStr = now.toLocaleDateString('en-CA') + " " + now.toLocaleTimeString('en-GB');
+    const mapLink = (lat && lon) ? `https://maps.google.com/?q=${lat},${lon}` : "GPS Unavailable";
+
+    if (saveImage) {
+      fetch(`${CAM_IP}/capture`)
+        .then(r => r.blob())
+        .then(blob => {
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(blob);
+          link.download = `Carrier_Report_${now.getHours()}_${now.getMinutes()}.jpg`;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        }).catch(() => {});
+    }
+
+    const msg =
+`❄️ *CARRIER VECTOR REEFER REPORT*
+━━━━━━━━━━━━━━━━━━
+🌡 *Box Temp:* ${currentTemp} °C
+🎯 *Setpoint:* ${currentSet.toFixed(1)} °C
+💧 *Humidity:* ${currentHum} %
+⚙️ *Status:* ${currentStatus}
+🕒 *Time:* ${timeStr}
+📍 *Location:* ${mapLink}
+━━━━━━━━━━━━━━━━━━`;
+
+    window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(msg), "_blank");
+  }
+
+  // 2-Hour Auto Timer
+  function toggleAuto() {
+    autoActive = !autoActive;
+    const btn = document.getElementById('autoBtn');
+    const lbl = document.getElementById('autoLabel');
+    const sub = document.getElementById('autoSub');
+
+    if (autoActive) {
+      btn.classList.add('on');
+      lbl.innerText = "⏱ Auto Report (2H): ON";
+      const twoHrs = 2 * 60 * 60 * 1000;
+      nextTime = Date.now() + twoHrs;
+
+      autoInterval = setInterval(() => {
+        triggerReport(true);
+        nextTime = Date.now() + twoHrs;
+      }, twoHrs);
+
+      countInterval = setInterval(() => {
+        const rem = Math.max(0, nextTime - Date.now());
+        const m = Math.floor(rem / 60000);
+        const s = Math.floor((rem % 60000) / 1000);
+        sub.innerText = `Next automatic report in ${m}m ${s}s`;
+      }, 1000);
+    } else {
+      btn.classList.remove('on');
+      lbl.innerText = "⏱ Auto Report (2H): OFF";
+      sub.innerText = "Tap to enable automatic 2-hour reporting";
+      clearInterval(autoInterval);
+      clearInterval(countInterval);
+    }
+  }
+
+  setInterval(updateTelemetry, 2000);
+  updateTelemetry();
+</script>
+
+</body>
+</html>
