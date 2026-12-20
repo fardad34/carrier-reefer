@@ -21,469 +21,263 @@
       --red: #e11d48;
       --radius-lg: 18px;
       --radius-md: 12px;
+      /* Official Blue Sheet Print Teal */
+      --wpl-teal: #b8e3e6;
+      --wpl-teal-dark: #97d1d6;
+      --wpl-line: #3c6e73;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      min-height: 100vh;
-      background: var(--bg);
-      color: var(--text);
+      margin: 0; padding: 0; width: 100%; min-height: 100vh;
+      background: var(--bg); color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
     }
 
-    /* Full-width responsive shell (Fixes iPad narrow column) */
-    .app-shell {
-      width: 100%;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
+    .app-shell { width: 100%; min-height: 100vh; display: flex; flex-direction: column; }
 
     /* Top Navy Header */
     .hero {
       width: 100%;
       background: linear-gradient(180deg, var(--navy-dark) 0%, var(--navy) 100%);
-      color: #fff;
-      padding: 16px 18px 18px;
+      color: #fff; padding: 16px 18px 18px;
     }
-    .hero-inner {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-    }
-    .top-bar-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
+    .hero-inner { width: 100%; max-width: 1120px; margin: 0 auto; }
+    .top-bar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
     .pwa-pill {
-      display: inline-flex;
-      align-items: center;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: #7dd3fc;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 5px 12px;
-      border-radius: 999px;
+      display: inline-flex; align-items: center; font-size: 0.74rem; font-weight: 700;
+      color: #7dd3fc; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 5px 12px; border-radius: 999px;
     }
     .mode-switch {
-      display: inline-grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 12px;
-      padding: 4px;
-      width: 100%;
-      max-width: 420px;
+      display: inline-grid; grid-template-columns: 1fr 1fr; gap: 4px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 12px; padding: 4px; width: 100%; max-width: 420px;
     }
     .mode-btn {
-      border: none;
-      background: transparent;
-      color: #cbd5e1;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 9px 10px;
-      border-radius: 9px;
-      cursor: pointer;
-      white-space: nowrap;
+      border: none; background: transparent; color: #cbd5e1; font-size: 0.8rem; font-weight: 700;
+      padding: 9px 10px; border-radius: 9px; cursor: pointer; white-space: nowrap;
     }
-    .mode-btn.active {
-      background: var(--blue);
-      color: #fff;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-    }
+    .mode-btn.active { background: var(--blue); color: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.3); }
 
-    .brand-and-clock {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .brand-and-clock { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
+    .brand-row { display: flex; align-items: center; gap: 14px; }
     .brand-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: var(--blue);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.4rem;
-      flex-shrink: 0;
+      width: 48px; height: 48px; border-radius: 14px; background: var(--blue);
+      display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0;
     }
-    .brand-title-line {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .brand-title {
-      font-size: 1.38rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
+    .brand-title-line { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .brand-title { font-size: 1.38rem; font-weight: 800; letter-spacing: -0.02em; }
     .access-badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.2);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35);
     }
-    .access-badge.dispatch {
-      background: rgba(245, 158, 11, 0.18);
-      color: #fde68a;
-      border-color: rgba(245, 158, 11, 0.38);
-    }
-    .brand-sub {
-      font-size: 0.82rem;
-      color: #94a3b8;
-      margin-top: 3px;
-    }
-    .clock-box {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      text-align: left;
-    }
+    .access-badge.dispatch { background: rgba(245,158,11,0.18); color: #fde68a; border-color: rgba(245,158,11,0.38); }
+    .brand-sub { font-size: 0.82rem; color: #94a3b8; margin-top: 3px; }
+    .clock-box { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; text-align: left; }
     .clock-time { font-size: 1.15rem; font-weight: 700; color: #fff; }
     .clock-date { font-size: 0.8rem; color: #94a3b8; margin-top: 2px; }
 
-    /* 3 Tabs inside Navy Header */
     .driver-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 14px;
-      padding: 6px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px; padding: 6px;
     }
     .dtab {
-      border: none;
-      background: transparent;
-      color: #cbd5e1;
-      font-size: 0.84rem;
-      font-weight: 700;
-      padding: 12px 8px;
-      border-radius: 10px;
-      cursor: pointer;
-      line-height: 1.3;
-      text-align: center;
-      transition: background 0.15s ease;
+      border: none; background: transparent; color: #cbd5e1; font-size: 0.84rem; font-weight: 700;
+      padding: 12px 8px; border-radius: 10px; cursor: pointer; line-height: 1.3; text-align: center;
     }
-    .dtab.active {
-      background: var(--blue);
-      color: #fff;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
-    }
+    .dtab.active { background: var(--blue); color: #fff; box-shadow: 0 3px 10px rgba(0,0,0,0.28); }
 
-    /* Main Responsive Container */
-    .main-container {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 18px 16px 40px;
-    }
+    .main-container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 18px 16px 40px; }
+    .stack-col { display: flex; flex-direction: column; gap: 16px; }
+    .grid-layout { display: grid; grid-template-columns: 1fr; gap: 16px; }
 
-    /* Responsive Grid: 1 col on phone, 2 cols on iPad/tablet */
-    .grid-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
     @media (min-width: 760px) {
-      .hero { padding: 20px 28px 20px; }
+      .hero { padding: 20px 28px; }
       .main-container { padding: 22px 28px 48px; }
       .clock-box { text-align: right; }
-      .grid-layout.two-col {
-        grid-template-columns: 1fr 1.2fr;
-        align-items: start;
-      }
-      .grid-layout.two-col-equal {
-        grid-template-columns: 1fr 1fr;
-        align-items: start;
-      }
-      .diag-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 14px;
-      }
+      .grid-layout.two-col { grid-template-columns: 1.2fr 1fr; align-items: start; }
+      .grid-layout.two-col-equal { grid-template-columns: 1fr 1fr; align-items: start; }
+      .diag-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     }
 
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.04);
     }
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      gap: 10px;
-    }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; }
     .card-title { font-size: 1.06rem; font-weight: 800; color: var(--text); margin: 0; }
     .card-note { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
 
-    /* Summary Card (Bill of Lading) */
-    .summary-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
+    /* Summary Card (Tab 1 & Tab 2) */
+    .summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .summary-grid.three { grid-template-columns: repeat(3, 1fr); }
     .sum-label { font-size: 0.7rem; font-weight: 800; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
-    .sum-val { font-size: 1.15rem; font-weight: 800; color: var(--navy); margin-top: 4px; }
+    .sum-val { font-size: 1.2rem; font-weight: 800; color: var(--navy); margin-top: 4px; }
     .sum-val.blue { color: var(--blue); }
+    .sum-val.big { font-size: 1.65rem; letter-spacing: -0.02em; }
     .live-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: var(--green-bg);
-      color: var(--green);
-      font-size: 0.82rem;
-      font-weight: 800;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-top: 16px;
+      display: inline-flex; align-items: center; gap: 7px; background: var(--green-bg); color: var(--green);
+      font-size: 0.82rem; font-weight: 800; padding: 6px 14px; border-radius: 999px; margin-top: 14px;
     }
     .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); }
+
+    /* Active Stop Box inside Summary & Stops List */
+    .stop-boxes-wrap { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .stop-card-box {
+      background: #f8fafc; border: 1.5px solid #cbd5e1; border-left: 5px solid var(--blue);
+      border-radius: 12px; padding: 12px 14px; display: flex; justify-content: space-between;
+      align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .stop-card-left { display: flex; flex-direction: column; gap: 3px; }
+    .stop-card-order { font-size: 0.72rem; font-weight: 800; color: var(--blue); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stop-card-title { font-size: 0.96rem; font-weight: 800; color: var(--navy); }
+    .stop-card-city { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .seal-badge {
+      background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd;
+      font-size: 0.8rem; font-weight: 800; padding: 6px 12px; border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
 
     /* Forms */
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .field { margin-bottom: 12px; }
-    .field label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #334155;
-      margin-bottom: 6px;
-    }
+    .field label { display: block; font-size: 0.8rem; font-weight: 700; color: #334155; margin-bottom: 6px; }
     .field input, .field select {
-      width: 100%;
-      padding: 12px 13px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      color: var(--text);
-      background: #f8fafc;
-      outline: none;
+      width: 100%; padding: 12px 13px; border: 1px solid #cbd5e1; border-radius: 10px;
+      font-size: 0.95rem; color: var(--text); background: #f8fafc; outline: none;
     }
     .field input:focus, .field select:focus {
-      border-color: var(--blue);
-      background: #fff;
-      box-shadow: 0 0 0 3px rgba(11, 87, 208, 0.12);
+      border-color: var(--blue); background: #fff; box-shadow: 0 0 0 3px rgba(11,87,208,0.12);
     }
 
-    /* Buttons */
     .btn {
-      width: 100%;
-      border: none;
-      border-radius: var(--radius-md);
-      padding: 13px 16px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+      width: 100%; border: none; border-radius: var(--radius-md); padding: 13px 16px;
+      font-size: 0.92rem; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
     }
     .btn-primary { background: #0a3a7a; color: #fff; }
-    .btn-primary:hover { background: var(--blue-deep); }
     .btn-red { background: var(--red); color: #fff; }
     .btn-dark { background: var(--navy); color: #fff; }
     .btn-outline { background: #fff; color: var(--navy); border: 1px solid #cbd5e1; }
+    .btn-danger-outline { background: #fff1f2; color: #be123c; border: 1.5px solid #fda4af; }
     .btn-soft { background: #f1f5f9; color: var(--navy); border: 1px solid #cbd5e1; width: auto; padding: 10px 16px; font-size: 0.86rem; }
     .btn-stack { display: flex; flex-direction: column; gap: 10px; }
 
-    /* Log Rows & Blue Sheet Table */
+    /* Log Table */
     .table-head {
-      display: grid;
-      grid-template-columns: 1.6fr 0.9fr 0.65fr 0.55fr;
-      gap: 8px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--muted);
-      text-transform: uppercase;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
+      display: grid; grid-template-columns: 1.5fr 0.85fr 0.65fr 0.55fr 0.6fr;
+      gap: 6px; font-size: 0.7rem; font-weight: 800; color: var(--muted);
+      text-transform: uppercase; padding-bottom: 10px; border-bottom: 1px solid var(--border);
     }
     .log-row {
-      display: grid;
-      grid-template-columns: 1.6fr 0.9fr 0.65fr 0.55fr;
-      gap: 8px;
-      align-items: center;
-      padding: 13px 0;
-      border-bottom: 1px solid #e2e8f0;
-      font-size: 0.86rem;
+      display: grid; grid-template-columns: 1.5fr 0.85fr 0.65fr 0.55fr 0.6fr;
+      gap: 6px; align-items: center; padding: 12px 0; border-bottom: 1px solid #e2e8f0; font-size: 0.84rem;
     }
     .log-row:last-child { border-bottom: none; }
-    .loc-link {
-      color: var(--blue);
-      font-weight: 700;
-      text-decoration: none;
-      display: block;
-    }
-    .coords { font-size: 0.72rem; color: var(--muted); font-family: monospace; margin-top: 3px; }
-    .temp-val { font-weight: 800; color: var(--blue); text-align: right; font-size: 0.94rem; }
+    .loc-link { color: var(--blue); font-weight: 700; text-decoration: none; display: block; }
+    .coords { font-size: 0.7rem; color: var(--muted); font-family: monospace; margin-top: 2px; }
+    .temp-val { font-weight: 800; color: var(--blue); text-align: right; font-size: 0.92rem; }
+    .fuel-cell { font-weight: 700; color: #334155; text-align: right; font-size: 0.8rem; }
 
     /* Photos */
     .empty-box {
-      border: 1.5px dashed #cbd5e1;
-      border-radius: 12px;
-      padding: 24px 14px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.84rem;
-      margin-top: 14px;
+      border: 1.5px dashed #cbd5e1; border-radius: 12px; padding: 24px 14px;
+      text-align: center; color: var(--muted); font-size: 0.84rem; margin-top: 14px;
     }
     .photo-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; }
-    .photo-card {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      font-size: 0.8rem;
-    }
+    .photo-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 0.8rem; }
     .photo-card a { color: var(--blue); font-weight: 700; text-decoration: none; }
 
     /* Diagnostics */
-    .diag-item {
-      border: 1px solid #bbf7d0;
-      background: #f0fdf4;
-      border-radius: 14px;
-      padding: 18px 14px;
-      text-align: center;
-      margin-bottom: 10px;
-    }
+    .diag-item { border: 1px solid #bbf7d0; background: #f0fdf4; border-radius: 14px; padding: 18px 14px; text-align: center; margin-bottom: 10px; }
     .diag-item.pending { border-color: var(--border); background: #f8fafc; }
     .diag-name { font-weight: 800; font-size: 0.98rem; color: var(--navy); }
     .diag-sub { font-size: 0.78rem; color: var(--muted); margin: 4px 0 10px; }
-    .diag-badge {
-      display: inline-block;
-      font-size: 0.76rem;
-      font-weight: 800;
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: var(--green-bg);
-      color: var(--green);
-    }
+    .diag-badge { display: inline-block; font-size: 0.76rem; font-weight: 800; padding: 5px 14px; border-radius: 999px; background: var(--green-bg); color: var(--green); }
 
     /* Dispatch View */
-    .dispatch-banner {
-      width: 100%;
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-      padding: 14px 18px;
-    }
-    .dispatch-banner-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
+    .dispatch-banner { width: 100%; background: #fff; border-bottom: 1px solid var(--border); padding: 14px 18px; }
+    .dispatch-banner-inner { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .pinned-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .pinned-tag {
-      background: var(--blue-soft);
-      color: var(--blue);
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 5px 10px;
-      border-radius: 6px;
-      letter-spacing: 0.03em;
-    }
+    .pinned-tag { background: var(--blue-soft); color: var(--blue); font-size: 0.72rem; font-weight: 800; padding: 5px 10px; border-radius: 6px; }
     .stop-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-    .stop-pill {
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      color: var(--navy);
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 9px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
+    .stop-pill { border: 1px solid var(--border); background: #f8fafc; color: var(--navy); font-size: 0.82rem; font-weight: 700; padding: 9px 14px; border-radius: 10px; cursor: pointer; }
     .stop-pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .seal-chip {
-      display: inline-block;
-      background: #f1f5f9;
-      color: #334155;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 8px;
-    }
-    .temp-kpi {
-      background: linear-gradient(135deg, #eef5ff 0%, #ffffff 100%);
-      border: 1px solid #dbeafe;
-      border-radius: 16px;
-      padding: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .temp-kpi-label { font-size: 0.74rem; font-weight: 800; color: #475569; letter-spacing: 0.04em; text-transform: uppercase; }
-    .temp-kpi-big { font-size: 2.2rem; font-weight: 800; color: var(--blue); margin-top: 6px; letter-spacing: -0.02em; }
-    .switchbot-chip {
-      display: inline-block;
-      background: var(--green-bg);
-      color: var(--green);
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      margin-left: 6px;
-    }
+    .seal-chip { display: inline-block; background: #f1f5f9; color: #334155; font-size: 0.8rem; font-weight: 700; padding: 6px 12px; border-radius: 8px; }
+    .temp-kpi { background: linear-gradient(135deg, #eef5ff 0%, #fff 100%); border: 1px solid #dbeafe; border-radius: 16px; padding: 20px; display: flex; justify-content: space-between; align-items: center; }
+    .temp-kpi-label { font-size: 0.74rem; font-weight: 800; color: #475569; text-transform: uppercase; }
+    .temp-kpi-big { font-size: 2.2rem; font-weight: 800; color: var(--blue); margin-top: 6px; }
+    .switchbot-chip { display: inline-block; background: var(--green-bg); color: var(--green); font-size: 0.7rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; margin-left: 6px; }
 
     /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(10, 37, 64, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 99;
-    }
-    .modal {
-      background: #fff;
-      width: 100%;
-      max-width: 520px;
-      border-radius: 20px;
-      padding: 20px;
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-    .status-toast {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--green);
-      text-align: center;
-      margin-top: 8px;
-      min-height: 18px;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(10,37,64,0.55); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 99; }
+    .modal { background: #fff; width: 100%; max-width: 520px; border-radius: 20px; padding: 20px; max-height: 90vh; overflow-y: auto; }
+    .status-toast { font-size: 0.82rem; font-weight: 700; color: var(--green); text-align: center; margin-top: 8px; min-height: 18px; }
     .hidden { display: none !important; }
+
+    /* =====================================================================
+       OFFICIAL PRINT TEMPLATE — WILLIAMS PHARMALOGISTIQUE (WPL-FORM-013)
+       Fixed teal layout, NO photos, ALWAYS 16 temperature rows
+    ===================================================================== */
+    #printForm { display: none; }
+
     @media print {
-      .hero, .driver-tabs, .btn-stack, .mode-switch, #addPhotoBtn { display: none !important; }
+      @page { size: letter portrait; margin: 0.28in; }
+      html, body {
+        background: var(--wpl-teal) !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        margin: 0 !important; padding: 0 !important;
+      }
+      .app-shell, .modal-backdrop { display: none !important; }
+      #printForm {
+        display: block !important;
+        width: 100%;
+        min-height: 10.3in;
+        background: var(--wpl-teal) !important;
+        color: #111827 !important;
+        font-family: Arial, Helvetica, sans-serif;
+        padding: 14px 16px 12px;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .p-top {
+        display: grid; grid-template-columns: 1.1fr 1.1fr 0.9fr 0.9fr;
+        align-items: center; gap: 6px; margin-bottom: 10px;
+      }
+      .p-logo-title { font-size: 24px; font-weight: 900; font-style: italic; color: #0b2d36; line-height: 1; }
+      .p-logo-sub { font-size: 10px; font-weight: 700; font-style: italic; color: #0b2d36; margin-left: 38px; }
+      .p-top-box { border: 1px solid var(--wpl-line); padding: 4px 6px; background: rgba(255,255,255,0.2); }
+      .p-top-lbl { font-size: 8px; font-weight: 700; color: #1f2937; text-align: center; }
+      .p-top-val { font-size: 12px; font-weight: 800; text-align: center; min-height: 15px; }
+
+      .p-sec-title { font-size: 11px; font-weight: 800; margin: 6px 0 4px; color: #0b2d36; }
+      .p-bol-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; border-top: 1.5px solid var(--wpl-line); padding-top: 6px; }
+      .p-line-row { font-size: 9.5px; margin-bottom: 6px; border-bottom: 1px solid var(--wpl-line); padding-bottom: 3px; min-height: 18px; }
+      .p-line-row b { font-size: 9px; }
+      .p-temp-set-box { font-size: 18px; font-weight: 800; text-align: center; padding: 6px 0; border-bottom: 1.5px solid var(--wpl-line); }
+
+      .p-check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; border-top: 1px solid var(--wpl-line); border-bottom: 1px solid var(--wpl-line); padding: 6px 0; margin-top: 6px; font-size: 8px; }
+      .p-cb-row { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+      .p-cb { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; }
+      .p-sq { display: inline-block; width: 16px; height: 14px; border: 1px solid #111827; text-align: center; line-height: 13px; font-weight: 900; font-size: 11px; }
+
+      .p-dg-row { display: flex; align-items: center; gap: 18px; border-bottom: 1.5px solid var(--wpl-line); padding: 5px 0; font-size: 8.5px; }
+
+      .p-table { width: 100%; border-collapse: collapse; margin-top: 6px; table-layout: fixed; }
+      .p-table th, .p-table td {
+        border: 1px solid var(--wpl-line);
+        padding: 3px 4px; font-size: 8.2px; text-align: center; vertical-align: middle;
+        height: 29px;
+      }
+      .p-table th { background: var(--wpl-teal-dark) !important; font-weight: 800; height: 30px; font-size: 8px; }
+      .p-table td.left { text-align: left; font-weight: 700; font-size: 7.8px; }
+      .p-table td.pos { font-size: 7.3px; line-height: 1.1; }
+      .p-table td.sig { font-family: "Brush Script MT", "Segoe Script", Georgia, cursive; font-style: italic; font-size: 10px; }
+
+      .p-footer { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: end; margin-top: 10px; font-size: 8.5px; font-weight: 700; }
+      .p-nir-line { border-bottom: 1px solid #111827; display: inline-block; width: 130px; height: 12px; }
     }
   </style>
 </head>
@@ -529,109 +323,147 @@
     <!-- ==================== DRIVER VIEW ==================== -->
     <div id="driverView" class="main-container">
 
-      <!-- TAB 1: Bill of Lading -->
+      <!-- TAB 1: Bill of Lading (Exact order: 1. Summary -> 2. Origin/Trip Info -> 3. Stops & End Trip) -->
       <div id="bolTab">
-        <div class="grid-layout two-col">
-          <div style="display:flex;flex-direction:column;gap:16px;">
-            <div class="card">
-              <div class="summary-grid">
-                <div>
-                  <div class="sum-label">Trailer #</div>
-                  <div class="sum-val" id="sumTrailer">—</div>
-                </div>
-                <div>
-                  <div class="sum-label">Origin</div>
-                  <div class="sum-val" id="sumOrigin">—</div>
-                </div>
-                <div>
-                  <div class="sum-label">Team Drivers</div>
-                  <div class="sum-val" id="sumDrivers">Fardad</div>
-                </div>
-                <div>
-                  <div class="sum-label">Set Temp</div>
-                  <div class="sum-val blue" id="sumSetTemp">— °C</div>
-                </div>
+        <div class="stack-col">
+          <!-- 1. Top Summary Card -->
+          <div class="card">
+            <div class="summary-grid">
+              <div>
+                <div class="sum-label">Trailer #</div>
+                <div class="sum-val" id="sumTrailer">—</div>
               </div>
-              <div class="live-pill"><span class="dot"></span> <span id="tripLiveText">LIVE Trip</span></div>
+              <div>
+                <div class="sum-label">Origin</div>
+                <div class="sum-val" id="sumOrigin">—</div>
+              </div>
+              <div>
+                <div class="sum-label">Team Drivers</div>
+                <div class="sum-val" id="sumDrivers">Fardad</div>
+              </div>
+              <div>
+                <div class="sum-label">Set Temp</div>
+                <div class="sum-val blue" id="sumSetTemp">— °C</div>
+              </div>
             </div>
-
-            <div class="card">
-              <div class="card-header">
-                <h3 class="card-title">Delivery Stops & Seals</h3>
-              </div>
-              <div class="form-grid">
-                <div class="field"><label>Company Name</label><input id="stCompany" placeholder="McKesson / Williams" /></div>
-                <div class="field"><label>City, Province</label><input id="stCity" placeholder="Winnipeg, MB" /></div>
-              </div>
-              <div class="form-grid">
-                <div class="field"><label>Seal #</label><input id="stSeal" placeholder="#0028692" /></div>
-                <div class="field"><label>Order #</label><input id="stOrder" type="number" value="1" /></div>
-              </div>
-              <button class="btn btn-primary" onclick="addStop()">+ Add Delivery Stop</button>
-              <div id="driverStopsList" style="margin-top:12px;font-size:0.84rem;color:#334155;"></div>
-            </div>
+            <div class="live-pill"><span class="dot"></span> <span id="tripLiveText">LIVE Trip</span></div>
+            <div class="stop-boxes-wrap" id="summaryStopsBoxes"></div>
           </div>
 
+          <!-- 2. Middle: Origin & Essential Trip Info -->
           <div class="card">
             <div class="card-header">
-              <h3 class="card-title">Essential Trip Info</h3>
+              <h3 class="card-title">Essential Trip Info (Origin & Setup)</h3>
               <span class="card-note">Auto-saved</span>
             </div>
             <div class="form-grid">
               <div class="field"><label>Trailer #</label><input id="inTrailer" placeholder="R5323013" /></div>
               <div class="field"><label>Set Temp (°C)</label><input id="inSetTemp" type="number" step="0.5" placeholder="20" /></div>
             </div>
-            <div class="field"><label>Origin (Start Point)</label><input id="inOrigin" placeholder="Toronto, ON" /></div>
+            <div class="field"><label>Origin (Start Point)</label><input id="inOrigin" placeholder="Williams Toronto" /></div>
             <div class="form-grid">
               <div class="field"><label>Driver 1 (Team)</label><input id="inDriver1" value="Fardad" /></div>
               <div class="field"><label>Driver 2 (Team)</label><input id="inDriver2" placeholder="Optional" /></div>
             </div>
             <div class="field"><label>Starting Fuel Level</label><input id="inStartFuel" placeholder="Full / 7/8" /></div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;">
-              <button class="btn btn-primary" onclick="startTrip()">Start / Save Trip</button>
-              <button class="btn btn-outline" onclick="endTrip()">End Current Trip</button>
-            </div>
+            <button class="btn btn-primary" onclick="startTrip()">Start / Save Trip</button>
             <div class="status-toast" id="tripToast"></div>
+          </div>
+
+          <!-- 3. Bottom: Delivery Stops, AddressBook, Seals & End Trip -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Delivery Stops & Seals</h3>
+              <span class="card-note">Unique Seal # per Stop</span>
+            </div>
+
+            <!-- AddressBook Quick Select -->
+            <div class="field">
+              <label>Saved Address Book (Quick Select)</label>
+              <select id="addrBookSelect" onchange="applyAddressBook()">
+                <option value="">— Select from saved addresses —</option>
+              </select>
+            </div>
+
+            <div class="form-grid">
+              <div class="field"><label>Company Name</label><input id="stCompany" placeholder="McKesson / Williams" /></div>
+              <div class="field"><label>City, Province</label><input id="stCity" placeholder="Winnipeg, MB" /></div>
+            </div>
+            <div class="form-grid">
+              <div class="field"><label>Seal # (Required per delivery)</label><input id="stSeal" placeholder="#0028692" /></div>
+              <div class="field"><label>Order #</label><input id="stOrder" type="number" value="1" /></div>
+            </div>
+            <button class="btn btn-primary" onclick="addStop()">+ Add Delivery Stop</button>
+            <div class="status-toast" id="stopToast"></div>
+
+            <!-- Added Stops as clean boxes -->
+            <div class="stop-boxes-wrap" id="driverStopsList"></div>
+
+            <!-- End Current Trip at bottom of Stops card -->
+            <div style="margin-top:18px;padding-top:16px;border-top:1.5px solid var(--border);">
+              <button class="btn btn-danger-outline" onclick="endTrip()">⏹ End Current Trip & Archive Blue Sheet</button>
+            </div>
           </div>
         </div>
       </div>
 
       <!-- TAB 2: Temperature Log -->
       <div id="tempTab" class="hidden">
-        <div class="grid-layout two-col">
+        <div class="stack-col">
+          <!-- Prominent Dashboard Summary at top of Tab 2 -->
           <div class="card">
-            <div class="card-header">
-              <h3 class="card-title">Route Temperature Logs</h3>
-              <span class="card-note">Tap city for Satellite Map</span>
+            <div class="summary-grid three">
+              <div>
+                <div class="sum-label">Set Temp</div>
+                <div class="sum-val blue big" id="t2SetTemp">— °C</div>
+              </div>
+              <div>
+                <div class="sum-label">Actual Reefer</div>
+                <div class="sum-val big" id="t2ActTemp">— °C</div>
+              </div>
+              <div>
+                <div class="sum-label">Fuel Level</div>
+                <div class="sum-val big" id="t2Fuel">—</div>
+              </div>
             </div>
-            <div class="table-head">
-              <div>Location</div>
-              <div>Date</div>
-              <div>Time</div>
-              <div style="text-align:right;">°C</div>
-            </div>
-            <div id="driverLogsList"></div>
           </div>
 
-          <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="grid-layout two-col">
             <div class="card">
-              <h3 class="card-title" style="margin-bottom:4px;">Attached Photos & Reefer Snapshots</h3>
-              <div style="font-size:0.8rem;color:var(--muted);margin-bottom:14px;">
-                BOL, Seal, Fuel Gauge, and snapshots captured from the live reefer display check.
+              <div class="card-header">
+                <h3 class="card-title">Route Temperature Logs</h3>
+                <span class="card-note">Tap city for Satellite Map</span>
               </div>
-              <input type="file" id="phFile" accept="image/*" capture="environment" class="hidden" onchange="uploadSelectedPhoto()" />
-              <button class="btn btn-soft" id="addPhotoBtn" onclick="document.getElementById('phFile').click()">📷 + Upload Photo</button>
-              <div id="photosContainer">
-                <div class="empty-box">No photos or camera snapshots attached to this Blue Sheet yet.</div>
+              <div class="table-head">
+                <div>Location</div>
+                <div>Date</div>
+                <div>Time</div>
+                <div style="text-align:right;">°C</div>
+                <div style="text-align:right;">Fuel</div>
               </div>
-              <div class="status-toast" id="photoToast"></div>
+              <div id="driverLogsList"></div>
             </div>
 
-            <div class="btn-stack">
-              <button class="btn btn-primary" onclick="openEntryModal()">+ Add Entry / Update Fuel</button>
-              <button class="btn btn-red" onclick="alert('ESP32-CAM Live Reefer Display (15s) trigger ready.')">● View Reefer Display (15s)</button>
-              <button class="btn btn-outline" onclick="loadAll(true)">15-min Full History</button>
-              <button class="btn btn-dark" onclick="window.print()">Print / Save PDF</button>
+            <div class="stack-col">
+              <div class="card">
+                <h3 class="card-title" style="margin-bottom:4px;">Attached Photos & Reefer Snapshots</h3>
+                <div style="font-size:0.8rem;color:var(--muted);margin-bottom:14px;">
+                  Saved per Blue Sheet (Trip & Stop history only — not printed on PDF form).
+                </div>
+                <input type="file" id="phFile" accept="image/*" capture="environment" class="hidden" onchange="uploadSelectedPhoto()" />
+                <button class="btn btn-soft" id="addPhotoBtn" onclick="document.getElementById('phFile').click()">📷 + Upload Photo to This Blue Sheet</button>
+                <div id="photosContainer">
+                  <div class="empty-box">No photos attached to this Blue Sheet yet.</div>
+                </div>
+                <div class="status-toast" id="photoToast"></div>
+              </div>
+
+              <div class="btn-stack">
+                <button class="btn btn-primary" onclick="openEntryModal()">+ Add Entry / Update Fuel</button>
+                <button class="btn btn-red" onclick="alert('ESP32-CAM Live Reefer Display (15s) trigger ready.')">● View Reefer Display (15s)</button>
+                <button class="btn btn-outline" onclick="loadAll(true)">15-min Full History</button>
+                <button class="btn btn-dark" onclick="prepareAndPrint()">Print / Save Official Blue Sheet PDF</button>
+              </div>
             </div>
           </div>
         </div>
@@ -639,7 +471,7 @@
 
       <!-- TAB 3: Device Diagnostics -->
       <div id="diagTab" class="hidden">
-        <div class="grid-layout">
+        <div class="stack-col">
           <div class="card">
             <div class="card-header" style="margin-bottom:8px;">
               <div>
@@ -693,7 +525,7 @@
       </div>
 
       <div class="main-container">
-        <div class="grid-layout">
+        <div class="stack-col">
           <div class="card">
             <div class="stop-pills" id="dispatchStopsPills"></div>
             <div class="seal-chip" id="dispatchSealChip">Seal #— • Status: Current</div>
@@ -727,12 +559,20 @@
             <h3 class="card-title" id="dispTableTitle" style="margin-bottom:6px;">Blue Sheet</h3>
             <div style="font-size:0.8rem;color:var(--muted);margin-bottom:12px;">Tap any location to open Google Maps Satellite View</div>
             <div class="table-head">
-              <div>Location (Satellite)</div>
+              <div>Location</div>
               <div>Date</div>
               <div>Time</div>
               <div style="text-align:right;">°C</div>
+              <div style="text-align:right;">Fuel</div>
             </div>
             <div id="dispLogsList"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom:8px;">Archived Photos for This Blue Sheet</h3>
+            <div id="dispPhotosContainer">
+              <div class="empty-box">No photos attached to this trip.</div>
+            </div>
           </div>
         </div>
       </div>
@@ -763,12 +603,109 @@
     </div>
   </div>
 
+  <!-- ==================== OFFICIAL PRINT TEMPLATE (WPL-FORM-013) ==================== -->
+  <div id="printForm">
+    <div class="p-top">
+      <div>
+        <div class="p-logo-title">Williams</div>
+        <div class="p-logo-sub">pharmalogistique</div>
+      </div>
+      <div class="p-top-box">
+        <div class="p-top-lbl"># Remorque / Trailer #</div>
+        <div class="p-top-val" id="pTrailer">—</div>
+      </div>
+      <div class="p-top-box">
+        <div class="p-top-lbl">Date</div>
+        <div class="p-top-val" id="pDate">—</div>
+      </div>
+      <div class="p-top-box">
+        <div class="p-top-lbl">Heure / Time</div>
+        <div class="p-top-val" id="pTime">—</div>
+      </div>
+    </div>
+
+    <div class="p-sec-title">Document d'expédition / Bill of lading</div>
+    <div class="p-bol-grid">
+      <div>
+        <div class="p-line-row"><b>De / From :</b> <span id="pOrigin">—</span></div>
+        <div class="p-line-row"><b>Description :</b> Pharma Products</div>
+        <div class="p-line-row"><b>Numéro de sceau / Seal number :</b> <span id="pSeal">—</span></div>
+      </div>
+      <div>
+        <div class="p-line-row"><b>Vers / To :</b> <span id="pDest">—</span></div>
+        <div style="font-size:8px;font-weight:700;color:#1f2937;margin-top:4px;">TEMPERATURE RÉGLÉE À / SET TEMPERATURE AT (°C):</div>
+        <div class="p-temp-set-box" id="pSetTemp">—°C</div>
+      </div>
+    </div>
+
+    <div class="p-check-grid">
+      <div>
+        <b>Chargement / Loading :</b> Remorque balayée et nettoyée / Trailer swept and cleaned
+        <div class="p-cb-row">
+          <span class="p-cb"><span class="p-sq">X</span> oui / yes</span>
+          <span class="p-cb"><span class="p-sq"></span> non / no</span>
+          <span>Initiales : __________</span>
+        </div>
+      </div>
+      <div>
+        <b>Déchargement / Unloading :</b> Remorque balayée et nettoyée / Trailer swept and cleaned
+        <div class="p-cb-row">
+          <span class="p-cb"><span class="p-sq"></span> oui / yes</span>
+          <span class="p-cb"><span class="p-sq"></span> non / no</span>
+          <span>Initiales : __________</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-dg-row">
+      <b>Besoin Placard Matières Dangereuses / Need dangerous goods placard:</b>
+      <span class="p-cb"><span class="p-sq"></span> Oui / Yes</span>
+      <span class="p-cb"><span class="p-sq">X</span> Non / No</span>
+      <span><b>Classe / Class:</b> N/A</span>
+    </div>
+
+    <div class="p-sec-title">TEMPERATURE</div>
+    <table class="p-table">
+      <thead>
+        <tr>
+          <th style="width:16%;">Location</th>
+          <th style="width:11%;">Date</th>
+          <th style="width:9%;">Heure / Time</th>
+          <th style="width:10%;">Temp. Réglée /<br>Set (°C)</th>
+          <th style="width:10%;">Temp. Réel /<br>Actual (°C)</th>
+          <th style="width:8%;">Fuel</th>
+          <th style="width:13%;">Position</th>
+          <th style="width:11%;">Nom / Name</th>
+          <th style="width:12%;">Signature</th>
+        </tr>
+      </thead>
+      <tbody id="pTableBody"></tbody>
+    </table>
+
+    <div class="p-footer">
+      <div>
+        WPL-FORM-013<br><br>
+        MTL-TR003-F-V1.9<br>
+        MTL-TR004-F-V1.9<br>
+        MTL-TR005-F-V1.9<br>
+        Tous droits réservés. All rights reserved
+      </div>
+      <div style="text-align:center;">
+        Revised date: 05JUL2024
+      </div>
+      <div style="text-align:right;">
+        NIR : <span class="p-nir-line"></span><br>
+        CVOR : <span class="p-nir-line"></span>
+      </div>
+    </div>
+  </div>
+
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbx0ciTgo9Xz6n45rHKNPgbxPDzgf64vcUq86ANTO1oXUMUkHzU0LKQg-MyYSlmUcyQTMQ/exec";
     const params = new URLSearchParams(window.location.search);
     let currentMode = params.get("view") === "dispatch" ? "dispatch" : "driver";
 
-    let appData = { trips: [], stops: [], logs: [], photos: [] };
+    let appData = { trips: [], stops: [], logs: [], photos: [], addressBook: [] };
     let activeTrip = null;
     let selectedStopId = null;
 
@@ -810,9 +747,10 @@
         const res = await fetch(API_URL + "?action=getAll");
         const json = await res.json();
         if (!json.ok) throw new Error("API error");
-        appData = json.data || { trips: [], stops: [], logs: [], photos: [] };
+        appData = json.data || { trips: [], stops: [], logs: [], photos: [], addressBook: [] };
         activeTrip = (appData.trips || []).find(t => t.Status === "LIVE") || (appData.trips || [])[appData.trips.length - 1] || null;
         document.getElementById("diagSheet").innerText = "Connected";
+        populateAddressBook();
         renderDriver();
         populateTripSelector();
         renderDispatch();
@@ -820,6 +758,33 @@
       } catch (e) {
         document.getElementById("diagSheet").innerText = "Offline";
       }
+    }
+
+    function populateAddressBook() {
+      const sel = document.getElementById("addrBookSelect");
+      const list = appData.addressBook || [];
+      // Fallback: collect unique company+city from previous stops if addressBook sheet is empty
+      const items = list.length ? list : [];
+      if (!items.length && (appData.stops || []).length) {
+        const seen = new Set();
+        appData.stops.forEach(s => {
+          const key = (s.Company_Name || "") + "|" + (s.City || "");
+          if (s.Company_Name && !seen.has(key)) {
+            seen.add(key);
+            items.push({ Company_Name: s.Company_Name, City: s.City || "" });
+          }
+        });
+      }
+      sel.innerHTML = `<option value="">— Select from saved addresses (${items.length}) —</option>` +
+        items.map((a, i) => `<option value="${i}" data-co="${a.Company_Name || ''}" data-city="${a.City || ''}">${a.Company_Name || ''} — ${a.City || ''}</option>`).join("");
+    }
+
+    function applyAddressBook() {
+      const sel = document.getElementById("addrBookSelect");
+      const opt = sel.options[sel.selectedIndex];
+      if (!opt || !opt.value) return;
+      document.getElementById("stCompany").value = opt.getAttribute("data-co") || "";
+      document.getElementById("stCity").value = opt.getAttribute("data-city") || "";
     }
 
     async function postAction(payload) {
@@ -844,6 +809,18 @@
         <div style="font-size:0.78rem;color:#334155;">${l.Date || ""}</div>
         <div style="font-size:0.78rem;color:#334155;">${(l.Time || "").toString().slice(0,5)}</div>
         <div class="temp-val">${l.Actual_Temp !== "" && l.Actual_Temp !== undefined ? Number(l.Actual_Temp).toFixed(1) : "—"}</div>
+        <div class="fuel-cell">${l.Fuel || "—"}</div>
+      </div>`;
+    }
+
+    function renderStopBox(s, idx) {
+      return `<div class="stop-card-box">
+        <div class="stop-card-left">
+          <div class="stop-card-order">Stop #${s.Order_Num || (idx + 1)}</div>
+          <div class="stop-card-title">${s.Company_Name || "—"}</div>
+          <div class="stop-card-city">📍 ${s.City || "—"}</div>
+        </div>
+        <div class="seal-badge">Seal #${s.Seal_Num || "—"}</div>
       </div>`;
     }
 
@@ -853,9 +830,10 @@
       document.getElementById("sumDrivers").innerText = activeTrip
         ? (activeTrip.Driver_1 || "Fardad") + (activeTrip.Driver_2 ? " & " + activeTrip.Driver_2 : "")
         : "Fardad";
-      document.getElementById("sumSetTemp").innerText = activeTrip && activeTrip.Set_Temp !== ""
+      const setTxt = activeTrip && activeTrip.Set_Temp !== ""
         ? (Number(activeTrip.Set_Temp) > 0 ? "+" : "") + Number(activeTrip.Set_Temp).toFixed(1) + " °C"
         : "— °C";
+      document.getElementById("sumSetTemp").innerText = setTxt;
       document.getElementById("tripLiveText").innerText = activeTrip && activeTrip.Status === "LIVE" ? "LIVE Trip" : "No Active Trip";
 
       if (activeTrip) {
@@ -866,29 +844,36 @@
       }
 
       const stops = activeTrip ? (appData.stops || []).filter(s => s.Trip_ID === activeTrip.Trip_ID) : (appData.stops || []);
-      document.getElementById("driverStopsList").innerHTML = stops.length
-        ? stops.map(s => `<div style="padding:9px 0;border-bottom:1px solid #e2e8f0;"><b>${s.Company_Name}</b> — ${s.City} <span style="color:var(--muted);">(${s.Seal_Num || "No Seal"})</span></div>`).join("")
-        : `<div style="color:var(--muted);">No stops added yet.</div>`;
+      const stopsHtml = stops.length ? stops.map(renderStopBox).join("") : `<div style="color:var(--muted);font-size:0.84rem;margin-top:8px;">No stops added yet.</div>`;
+      document.getElementById("driverStopsList").innerHTML = stopsHtml;
+      document.getElementById("summaryStopsBoxes").innerHTML = stops.length ? stops.map(renderStopBox).join("") : "";
+      document.getElementById("stOrder").value = stops.length + 1;
 
-      const logs = (activeTrip ? (appData.logs || []).filter(l => l.Trip_ID === activeTrip.Trip_ID) : (appData.logs || [])).slice(-25).reverse();
+      const logs = activeTrip ? (appData.logs || []).filter(l => l.Trip_ID === activeTrip.Trip_ID) : (appData.logs || []);
+      const latest = logs.length ? logs[logs.length - 1] : null;
+      document.getElementById("t2SetTemp").innerText = setTxt;
+      document.getElementById("t2ActTemp").innerText = (latest && latest.Actual_Temp !== "")
+        ? (Number(latest.Actual_Temp) > 0 ? "+" : "") + Number(latest.Actual_Temp).toFixed(1) + " °C"
+        : "— °C";
+      document.getElementById("t2Fuel").innerText = (latest && latest.Fuel) ? latest.Fuel : (activeTrip && activeTrip.Start_Fuel ? activeTrip.Start_Fuel : "—");
+
       document.getElementById("driverLogsList").innerHTML = logs.length
-        ? logs.map(renderLogRow).join("")
+        ? logs.slice(-25).reverse().map(renderLogRow).join("")
         : `<div style="padding:18px 0;text-align:center;color:var(--muted);font-size:0.84rem;">No temperature logs yet.</div>`;
 
-      const photos = (appData.photos || []).slice(-12).reverse();
-      document.getElementById("photosContainer").innerHTML = photos.length
-        ? `<div class="photo-list">` + photos.map(p => `<div class="photo-card"><div>${p.Label || "Photo"}</div><a href="${p.Image_URL}" target="_blank">Open ↗</a></div>`).join("") + `</div>`
-        : `<div class="empty-box">No photos or camera snapshots attached to this Blue Sheet yet.</div>`;
+      // Per-Blue-Sheet Photos (filtered by Trip_ID)
+      const tripPhotos = activeTrip ? (appData.photos || []).filter(p => p.Trip_ID === activeTrip.Trip_ID) : [];
+      document.getElementById("photosContainer").innerHTML = tripPhotos.length
+        ? `<div class="photo-list">` + tripPhotos.slice(-12).reverse().map(p => `<div class="photo-card"><div>${p.Label || "Photo"}</div><a href="${p.Image_URL}" target="_blank">Open ↗</a></div>`).join("") + `</div>`
+        : `<div class="empty-box">No photos attached to this Blue Sheet yet.</div>`;
     }
 
     function populateTripSelector() {
       const sel = document.getElementById("tripSelector");
       const trips = (appData.trips || []).slice().reverse();
-      if (!trips.length) {
-        sel.innerHTML = `<option value="">No trips yet</option>`;
-        return;
-      }
-      sel.innerHTML = trips.map(t => `<option value="${t.Trip_ID}">${t.Status === "LIVE" ? "LIVE • " : "ARCHIVE • "}${t.Origin || "Trip"} (${t.Trailer || "—"})</option>`).join("");
+      sel.innerHTML = trips.length
+        ? trips.map(t => `<option value="${t.Trip_ID}">${t.Status === "LIVE" ? "LIVE • " : "ARCHIVE • "}${t.Origin || "Trip"} (${t.Trailer || "—"})</option>`).join("")
+        : `<option value="">No trips yet</option>`;
     }
 
     function renderDispatch() {
@@ -900,7 +885,7 @@
         if (!selectedStopId || !stops.some(s => s.Stop_ID === selectedStopId)) selectedStopId = stops[stops.length - 1].Stop_ID;
         pillsEl.innerHTML = stops.map(s => `<button class="stop-pill ${s.Stop_ID === selectedStopId ? 'active' : ''}" onclick="selectedStopId='${s.Stop_ID}';renderDispatch()">${s.Company_Name} — ${s.City}</button>`).join("");
         const st = stops.find(s => s.Stop_ID === selectedStopId);
-        document.getElementById("dispatchSealChip").innerText = `Seal ${st.Seal_Num || "—"} • Status: Current`;
+        document.getElementById("dispatchSealChip").innerText = `Seal #${st.Seal_Num || "—"} • Status: Current`;
         document.getElementById("dispTableTitle").innerText = `Blue Sheet — ${st.Company_Name} (${st.City})`;
       } else {
         pillsEl.innerHTML = `<span style="font-size:0.84rem;color:var(--muted);">No stops registered for this trip yet.</span>`;
@@ -923,6 +908,69 @@
       document.getElementById("dispLogsList").innerHTML = logs.length
         ? logs.slice(-25).reverse().map(renderLogRow).join("")
         : `<div style="padding:18px 0;text-align:center;color:var(--muted);font-size:0.84rem;">No temperature logs yet.</div>`;
+
+      const tripPhotos = trip ? (appData.photos || []).filter(p => p.Trip_ID === trip.Trip_ID) : [];
+      document.getElementById("dispPhotosContainer").innerHTML = tripPhotos.length
+        ? `<div class="photo-list">` + tripPhotos.slice(-12).reverse().map(p => `<div class="photo-card"><div>${p.Label || "Photo"}</div><a href="${p.Image_URL}" target="_blank">Open ↗</a></div>`).join("") + `</div>`
+        : `<div class="empty-box">No photos attached to this trip.</div>`;
+    }
+
+    function prepareAndPrint() {
+      const trip = activeTrip || {};
+      const stops = trip.Trip_ID ? (appData.stops || []).filter(s => s.Trip_ID === trip.Trip_ID) : [];
+      const stop = stops.length ? stops[stops.length - 1] : {};
+      const logs = trip.Trip_ID ? (appData.logs || []).filter(l => l.Trip_ID === trip.Trip_ID) : [];
+      const now = new Date();
+      const setT = trip.Set_Temp !== undefined && trip.Set_Temp !== "" ? Number(trip.Set_Temp) + "°C" : "—°C";
+
+      document.getElementById("pTrailer").innerText = trip.Trailer || "—";
+      document.getElementById("pDate").innerText = now.toLocaleDateString("en-CA");
+      document.getElementById("pTime").innerText = now.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
+      document.getElementById("pOrigin").innerText = trip.Origin || "—";
+      document.getElementById("pDest").innerText = stop.Company_Name ? `${stop.Company_Name} — ${stop.City || ""}` : "—";
+      document.getElementById("pSeal").innerText = stop.Seal_Num || "—";
+      document.getElementById("pSetTemp").innerText = setT;
+
+      const rows = [];
+      // 4 Fixed Top Rows
+      rows.push({ loc: "Pré-conditionnement / Pre-trip", date: trip.Start_Date || "", time: "", set: setT, act: setT, fuel: trip.Start_Fuel || "", pos: "", name: "", sig: "" });
+      rows.push({ loc: "Chargement / Loading", date: trip.Start_Date || "", time: "", set: setT, act: setT, fuel: trip.Start_Fuel || "", pos: "Cariste / F. Lift Driver", name: "", sig: "" });
+      rows.push({ loc: "Fin / Finish", date: trip.Start_Date || "", time: "", set: setT, act: setT, fuel: trip.Start_Fuel || "", pos: "Cariste / F. Lift Driver", name: "", sig: "" });
+      rows.push({ loc: "Départ / Departure", date: trip.Start_Date || "", time: "", set: setT, act: setT, fuel: trip.Start_Fuel || "", pos: "Superviseur / Supervisor", name: "", sig: "" });
+
+      // EXACTLY 10 Fixed Driver Rows (even if empty)
+      for (let i = 0; i < 10; i++) {
+        const l = logs[i];
+        rows.push({
+          loc: l ? (l.Location || "") : "",
+          date: l ? (l.Date || "") : "",
+          time: l ? (l.Time || "").toString().slice(0,5) : "",
+          set: l ? (l.Set_Temp !== "" ? l.Set_Temp + "°C" : setT) : "",
+          act: l && l.Actual_Temp !== "" ? Number(l.Actual_Temp).toFixed(1) + "°C" : "",
+          fuel: l ? (l.Fuel || "") : "",
+          pos: "Chauffeur / Driver",
+          name: l ? (l.Driver_Name || trip.Driver_1 || "") : "",
+          sig: l ? (l.Driver_Name || "") : ""
+        });
+      }
+
+      // 2 Fixed Bottom Rows
+      rows.push({ loc: "Déchargement / Unloading", date: "", time: "", set: "", act: "", fuel: "", pos: "Cariste / F. Lift Driver", name: "", sig: "" });
+      rows.push({ loc: "Fin / Finish", date: "", time: "", set: "", act: "", fuel: "", pos: "Superviseur / Supervisor", name: "", sig: "" });
+
+      document.getElementById("pTableBody").innerHTML = rows.map(r => `<tr>
+        <td class="left">${r.loc}</td>
+        <td>${r.date}</td>
+        <td>${r.time}</td>
+        <td>${r.set}</td>
+        <td>${r.act}</td>
+        <td>${r.fuel}</td>
+        <td class="pos">${r.pos}</td>
+        <td>${r.name}</td>
+        <td class="sig">${r.sig}</td>
+      </tr>`).join("");
+
+      window.print();
     }
 
     async function startTrip() {
@@ -943,25 +991,36 @@
 
     async function endTrip() {
       if (!activeTrip) return;
+      if (!confirm("End current trip and archive this Blue Sheet?")) return;
       const res = await postAction({ action: "endTrip", tripId: activeTrip.Trip_ID });
       document.getElementById("tripToast").innerText = res.ok ? "✅ Trip archived." : "❌ " + res.error;
       loadAll();
     }
 
     async function addStop() {
+      const seal = document.getElementById("stSeal").value.trim();
+      const company = document.getElementById("stCompany").value.trim();
+      if (!company || !seal) {
+        document.getElementById("stopToast").innerText = "⚠️ Company Name and Seal # are required.";
+        return;
+      }
+      document.getElementById("stopToast").innerText = "Saving stop...";
       const res = await postAction({
         action: "addStop",
         tripId: activeTrip ? activeTrip.Trip_ID : "",
         orderNum: document.getElementById("stOrder").value,
-        companyName: document.getElementById("stCompany").value.trim(),
+        companyName: company,
         city: document.getElementById("stCity").value.trim(),
-        sealNum: document.getElementById("stSeal").value.trim(),
+        sealNum: seal,
         saveToAddressBook: true
       });
       if (res.ok) {
         document.getElementById("stCompany").value = "";
         document.getElementById("stCity").value = "";
         document.getElementById("stSeal").value = "";
+        document.getElementById("stopToast").innerText = "✅ Stop added with Seal #" + seal;
+      } else {
+        document.getElementById("stopToast").innerText = "❌ " + res.error;
       }
       loadAll();
     }
@@ -1000,17 +1059,20 @@
     function uploadSelectedPhoto() {
       const f = document.getElementById("phFile").files[0];
       if (!f) return;
-      document.getElementById("photoToast").innerText = "Uploading...";
+      document.getElementById("photoToast").innerText = "Uploading to current Blue Sheet...";
       const reader = new FileReader();
       reader.onload = async () => {
+        const stops = activeTrip ? (appData.stops || []).filter(s => s.Trip_ID === activeTrip.Trip_ID) : [];
+        const latestStop = stops.length ? stops[stops.length - 1] : null;
         const res = await postAction({
           action: "uploadPhoto",
           tripId: activeTrip ? activeTrip.Trip_ID : "",
+          stopId: latestStop ? latestStop.Stop_ID : "",
           label: f.name || "blue_sheet_photo.jpg",
           base64: reader.result,
           type: "manual"
         });
-        document.getElementById("photoToast").innerText = res.ok ? "✅ Photo uploaded!" : "❌ " + res.error;
+        document.getElementById("photoToast").innerText = res.ok ? "✅ Photo saved to this Blue Sheet!" : "❌ " + res.error;
         loadAll();
       };
       reader.readAsDataURL(f);
