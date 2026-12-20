@@ -21,10 +21,6 @@
       --red: #e11d48;
       --radius-lg: 18px;
       --radius-md: 12px;
-      /* Official Blue Sheet Print Teal */
-      --wpl-teal: #b8e3e6;
-      --wpl-teal-dark: #97d1d6;
-      --wpl-line: #3c6e73;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -217,67 +213,96 @@
     .hidden { display: none !important; }
 
     /* =====================================================================
-       OFFICIAL PRINT TEMPLATE — WILLIAMS PHARMALOGISTIQUE (WPL-FORM-013)
-       Fixed teal layout, NO photos, ALWAYS 16 temperature rows
+       IN-APP PREVIEW: TEAL OFFICIAL BLUE SHEET (WPL-FORM-013)
+       ON PRINT: PURE WHITE BACKGROUND & CRISP LINES (NO DARK INK FILL)
     ===================================================================== */
-    #printForm { display: none; }
+    #printPreviewModal {
+      position: fixed; inset: 0; background: rgba(6, 24, 43, 0.92);
+      z-index: 999; display: flex; flex-direction: column; padding: 14px;
+    }
+    .preview-toolbar {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; max-width: 820px; width: 100%; margin: 0 auto 10px;
+    }
+    .preview-scroll {
+      flex: 1; overflow-y: auto; display: flex; justify-content: center;
+    }
+    #printForm {
+      width: 100%; max-width: 816px;
+      background: #a8dde2;
+      color: #0b2229;
+      font-family: Arial, Helvetica, sans-serif;
+      padding: 16px 18px 14px;
+      border-radius: 6px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+    .p-top {
+      display: grid; grid-template-columns: 1.15fr 1.1fr 0.85fr 0.85fr;
+      align-items: center; gap: 6px; margin-bottom: 8px;
+    }
+    .p-logo-wrap { display: flex; flex-direction: column; line-height: 1; }
+    .p-logo-title { font-size: 24px; font-weight: 900; font-style: italic; color: #0b2d36; letter-spacing: -0.5px; }
+    .p-logo-sub { font-size: 9.5px; font-weight: 700; font-style: italic; color: #0b2d36; margin-left: 34px; margin-top: 1px; }
+    .p-logo-bar { width: 92px; height: 3px; background: #d97706; margin-left: 34px; margin-top: 1px; }
+    .p-top-box { border: 1px solid #2c5e63; padding: 3px 5px; background: rgba(255,255,255,0.22); }
+    .p-top-lbl { font-size: 7.5px; font-weight: 700; color: #1f2937; text-align: center; }
+    .p-top-val { font-size: 11.5px; font-weight: 800; text-align: center; min-height: 14px; }
 
+    .p-sec-title { font-size: 10.5px; font-weight: 800; margin: 5px 0 3px; color: #0b2d36; }
+    .p-bol-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; border-top: 1.5px solid #2c5e63; padding-top: 5px; }
+    .p-line-row { font-size: 9px; margin-bottom: 5px; border-bottom: 1px solid #2c5e63; padding-bottom: 2px; min-height: 16px; }
+    .p-temp-set-box { font-size: 17px; font-weight: 800; text-align: center; padding: 4px 0; border-bottom: 1.5px solid #2c5e63; }
+
+    .p-check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; border-top: 1px solid #2c5e63; border-bottom: 1px solid #2c5e63; padding: 5px 0; margin-top: 5px; font-size: 7.6px; }
+    .p-cb-row { display: flex; align-items: center; gap: 9px; margin-top: 3px; }
+    .p-cb { display: inline-flex; align-items: center; gap: 3px; font-weight: 700; }
+    .p-sq { display: inline-block; width: 15px; height: 13px; border: 1px solid #0b2229; text-align: center; line-height: 12px; font-weight: 900; font-size: 10px; }
+    .p-nonconf { text-align: center; border-top: 1px solid #2c5e63; margin-top: 4px; padding-top: 2px; font-size: 7px; }
+
+    .p-dg-row { display: flex; align-items: center; gap: 16px; border-bottom: 1.5px solid #2c5e63; padding: 4px 0; font-size: 8px; }
+
+    .p-table { width: 100%; border-collapse: collapse; margin-top: 4px; table-layout: fixed; }
+    .p-table th, .p-table td {
+      border: 1px solid #2c5e63;
+      padding: 2px 3px; font-size: 8px; text-align: center; vertical-align: middle;
+      height: 24px;
+    }
+    .p-table th { background: #8acbd1; font-weight: 800; height: 27px; font-size: 7.5px; }
+    .p-table td.left { text-align: left; font-weight: 700; font-size: 7.4px; }
+    .p-table td.pos { font-size: 7px; line-height: 1.05; }
+    .p-table td.sig { font-family: "Brush Script MT", "Segoe Script", Georgia, cursive; font-style: italic; font-size: 9.5px; }
+
+    .p-footer { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: end; margin-top: 8px; font-size: 7.8px; font-weight: 700; }
+    .p-nir-line { border-bottom: 1px solid #0b2229; display: inline-block; width: 120px; height: 10px; }
+
+    /* Print Media: STRICT 1 PAGE + NO BACKGROUND COLOR (CLEAN WHITE PAPER) */
     @media print {
-      @page { size: letter portrait; margin: 0.28in; }
+      @page { size: letter portrait; margin: 0.22in; }
       html, body {
-        background: var(--wpl-teal) !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
+        width: 100% !important; height: auto !important; overflow: hidden !important;
+        background: #ffffff !important;
         margin: 0 !important; padding: 0 !important;
       }
-      .app-shell, .modal-backdrop { display: none !important; }
+      .app-shell, .modal-backdrop, .preview-toolbar { display: none !important; }
+      #printPreviewModal {
+        display: block !important; position: static !important;
+        background: #ffffff !important; padding: 0 !important; margin: 0 !important;
+      }
+      .preview-scroll { overflow: visible !important; display: block !important; }
       #printForm {
-        display: block !important;
-        width: 100%;
-        min-height: 10.3in;
-        background: var(--wpl-teal) !important;
-        color: #111827 !important;
-        font-family: Arial, Helvetica, sans-serif;
-        padding: 14px 16px 12px;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
+        display: block !important; max-width: 100% !important; width: 100% !important;
+        background: #ffffff !important; color: #000000 !important;
+        box-shadow: none !important; border-radius: 0 !important;
+        padding: 8px 10px 6px !important;
+        max-height: 9.9in !important; overflow: hidden !important;
+        page-break-after: avoid !important; page-break-inside: avoid !important;
       }
-      .p-top {
-        display: grid; grid-template-columns: 1.1fr 1.1fr 0.9fr 0.9fr;
-        align-items: center; gap: 6px; margin-bottom: 10px;
+      .p-top-box, .p-table th { background: transparent !important; }
+      .p-logo-title, .p-logo-sub, .p-sec-title, .p-top-lbl, .p-top-val { color: #000000 !important; }
+      .p-logo-bar { background: #000000 !important; }
+      .p-top-box, .p-bol-grid, .p-line-row, .p-temp-set-box, .p-check-grid, .p-nonconf, .p-dg-row, .p-table th, .p-table td, .p-sq, .p-nir-line {
+        border-color: #000000 !important;
       }
-      .p-logo-title { font-size: 24px; font-weight: 900; font-style: italic; color: #0b2d36; line-height: 1; }
-      .p-logo-sub { font-size: 10px; font-weight: 700; font-style: italic; color: #0b2d36; margin-left: 38px; }
-      .p-top-box { border: 1px solid var(--wpl-line); padding: 4px 6px; background: rgba(255,255,255,0.2); }
-      .p-top-lbl { font-size: 8px; font-weight: 700; color: #1f2937; text-align: center; }
-      .p-top-val { font-size: 12px; font-weight: 800; text-align: center; min-height: 15px; }
-
-      .p-sec-title { font-size: 11px; font-weight: 800; margin: 6px 0 4px; color: #0b2d36; }
-      .p-bol-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; border-top: 1.5px solid var(--wpl-line); padding-top: 6px; }
-      .p-line-row { font-size: 9.5px; margin-bottom: 6px; border-bottom: 1px solid var(--wpl-line); padding-bottom: 3px; min-height: 18px; }
-      .p-line-row b { font-size: 9px; }
-      .p-temp-set-box { font-size: 18px; font-weight: 800; text-align: center; padding: 6px 0; border-bottom: 1.5px solid var(--wpl-line); }
-
-      .p-check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; border-top: 1px solid var(--wpl-line); border-bottom: 1px solid var(--wpl-line); padding: 6px 0; margin-top: 6px; font-size: 8px; }
-      .p-cb-row { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
-      .p-cb { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; }
-      .p-sq { display: inline-block; width: 16px; height: 14px; border: 1px solid #111827; text-align: center; line-height: 13px; font-weight: 900; font-size: 11px; }
-
-      .p-dg-row { display: flex; align-items: center; gap: 18px; border-bottom: 1.5px solid var(--wpl-line); padding: 5px 0; font-size: 8.5px; }
-
-      .p-table { width: 100%; border-collapse: collapse; margin-top: 6px; table-layout: fixed; }
-      .p-table th, .p-table td {
-        border: 1px solid var(--wpl-line);
-        padding: 3px 4px; font-size: 8.2px; text-align: center; vertical-align: middle;
-        height: 29px;
-      }
-      .p-table th { background: var(--wpl-teal-dark) !important; font-weight: 800; height: 30px; font-size: 8px; }
-      .p-table td.left { text-align: left; font-weight: 700; font-size: 7.8px; }
-      .p-table td.pos { font-size: 7.3px; line-height: 1.1; }
-      .p-table td.sig { font-family: "Brush Script MT", "Segoe Script", Georgia, cursive; font-style: italic; font-size: 10px; }
-
-      .p-footer { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: end; margin-top: 10px; font-size: 8.5px; font-weight: 700; }
-      .p-nir-line { border-bottom: 1px solid #111827; display: inline-block; width: 130px; height: 12px; }
     }
   </style>
 </head>
@@ -323,7 +348,7 @@
     <!-- ==================== DRIVER VIEW ==================== -->
     <div id="driverView" class="main-container">
 
-      <!-- TAB 1: Bill of Lading (Exact order: 1. Summary -> 2. Origin/Trip Info -> 3. Stops & End Trip) -->
+      <!-- TAB 1: Bill of Lading -->
       <div id="bolTab">
         <div class="stack-col">
           <!-- 1. Top Summary Card -->
@@ -377,7 +402,6 @@
               <span class="card-note">Unique Seal # per Stop</span>
             </div>
 
-            <!-- AddressBook Quick Select -->
             <div class="field">
               <label>Saved Address Book (Quick Select)</label>
               <select id="addrBookSelect" onchange="applyAddressBook()">
@@ -396,10 +420,8 @@
             <button class="btn btn-primary" onclick="addStop()">+ Add Delivery Stop</button>
             <div class="status-toast" id="stopToast"></div>
 
-            <!-- Added Stops as clean boxes -->
             <div class="stop-boxes-wrap" id="driverStopsList"></div>
 
-            <!-- End Current Trip at bottom of Stops card -->
             <div style="margin-top:18px;padding-top:16px;border-top:1.5px solid var(--border);">
               <button class="btn btn-danger-outline" onclick="endTrip()">⏹ End Current Trip & Archive Blue Sheet</button>
             </div>
@@ -410,7 +432,6 @@
       <!-- TAB 2: Temperature Log -->
       <div id="tempTab" class="hidden">
         <div class="stack-col">
-          <!-- Prominent Dashboard Summary at top of Tab 2 -->
           <div class="card">
             <div class="summary-grid three">
               <div>
@@ -462,7 +483,7 @@
                 <button class="btn btn-primary" onclick="openEntryModal()">+ Add Entry / Update Fuel</button>
                 <button class="btn btn-red" onclick="alert('ESP32-CAM Live Reefer Display (15s) trigger ready.')">● View Reefer Display (15s)</button>
                 <button class="btn btn-outline" onclick="loadAll(true)">15-min Full History</button>
-                <button class="btn btn-dark" onclick="prepareAndPrint()">Print / Save Official Blue Sheet PDF</button>
+                <button class="btn btn-dark" onclick="prepareAndPrint()">Print / Preview Official Blue Sheet</button>
               </div>
             </div>
           </div>
@@ -603,99 +624,108 @@
     </div>
   </div>
 
-  <!-- ==================== OFFICIAL PRINT TEMPLATE (WPL-FORM-013) ==================== -->
-  <div id="printForm">
-    <div class="p-top">
-      <div>
-        <div class="p-logo-title">Williams</div>
-        <div class="p-logo-sub">pharmalogistique</div>
-      </div>
-      <div class="p-top-box">
-        <div class="p-top-lbl"># Remorque / Trailer #</div>
-        <div class="p-top-val" id="pTrailer">—</div>
-      </div>
-      <div class="p-top-box">
-        <div class="p-top-lbl">Date</div>
-        <div class="p-top-val" id="pDate">—</div>
-      </div>
-      <div class="p-top-box">
-        <div class="p-top-lbl">Heure / Time</div>
-        <div class="p-top-val" id="pTime">—</div>
-      </div>
+  <!-- ==================== OFFICIAL PRINT PREVIEW & FORM (WPL-FORM-013) ==================== -->
+  <div id="printPreviewModal" class="hidden">
+    <div class="preview-toolbar">
+      <button class="btn btn-outline" style="width:auto;padding:10px 18px;" onclick="closePrintPreview()">✕ Close Preview</button>
+      <div style="color:#fff;font-weight:800;font-size:0.9rem;">Blue Sheet Preview (1 Page • Prints Clean White)</div>
+      <button class="btn btn-primary" style="width:auto;padding:10px 20px;" onclick="window.print()">🖨 Print / Save PDF</button>
     </div>
-
-    <div class="p-sec-title">Document d'expédition / Bill of lading</div>
-    <div class="p-bol-grid">
-      <div>
-        <div class="p-line-row"><b>De / From :</b> <span id="pOrigin">—</span></div>
-        <div class="p-line-row"><b>Description :</b> Pharma Products</div>
-        <div class="p-line-row"><b>Numéro de sceau / Seal number :</b> <span id="pSeal">—</span></div>
-      </div>
-      <div>
-        <div class="p-line-row"><b>Vers / To :</b> <span id="pDest">—</span></div>
-        <div style="font-size:8px;font-weight:700;color:#1f2937;margin-top:4px;">TEMPERATURE RÉGLÉE À / SET TEMPERATURE AT (°C):</div>
-        <div class="p-temp-set-box" id="pSetTemp">—°C</div>
-      </div>
-    </div>
-
-    <div class="p-check-grid">
-      <div>
-        <b>Chargement / Loading :</b> Remorque balayée et nettoyée / Trailer swept and cleaned
-        <div class="p-cb-row">
-          <span class="p-cb"><span class="p-sq">X</span> oui / yes</span>
-          <span class="p-cb"><span class="p-sq"></span> non / no</span>
-          <span>Initiales : __________</span>
+    <div class="preview-scroll">
+      <div id="printForm">
+        <div class="p-top">
+          <div class="p-logo-wrap">
+            <div class="p-logo-title">Williams</div>
+            <div class="p-logo-sub">pharmalogistique</div>
+            <div class="p-logo-bar"></div>
+          </div>
+          <div class="p-top-box">
+            <div class="p-top-lbl"># Remorque / Trailer #</div>
+            <div class="p-top-val" id="pTrailer">—</div>
+          </div>
+          <div class="p-top-box">
+            <div class="p-top-lbl">Date</div>
+            <div class="p-top-val" id="pDate">—</div>
+          </div>
+          <div class="p-top-box">
+            <div class="p-top-lbl">Heure / Time</div>
+            <div class="p-top-val" id="pTime">—</div>
+          </div>
         </div>
-      </div>
-      <div>
-        <b>Déchargement / Unloading :</b> Remorque balayée et nettoyée / Trailer swept and cleaned
-        <div class="p-cb-row">
-          <span class="p-cb"><span class="p-sq"></span> oui / yes</span>
-          <span class="p-cb"><span class="p-sq"></span> non / no</span>
-          <span>Initiales : __________</span>
+
+        <div class="p-sec-title">Document d'expédition / Bill of lading</div>
+        <div class="p-bol-grid">
+          <div>
+            <div class="p-line-row"><b>De / From :</b> <span id="pOrigin">—</span></div>
+            <div class="p-line-row"><b>Description :</b> Pharma Products</div>
+            <div class="p-line-row"><b>Poids / Weight :</b> <span id="pWeight">—</span></div>
+            <div class="p-line-row"><b>Numéro de sceau / Seal number :</b> <span id="pSeal">—</span></div>
+          </div>
+          <div>
+            <div class="p-line-row"><b>Vers / To :</b> <span id="pDest">—</span></div>
+            <div style="font-size:7.6px;font-weight:700;color:#1f2937;margin-top:4px;">TEMPERATURE RÉGLÉE À / SET TEMPERATURE AT (°C):</div>
+            <div class="p-temp-set-box" id="pSetTemp">—°C</div>
+          </div>
         </div>
-      </div>
-    </div>
 
-    <div class="p-dg-row">
-      <b>Besoin Placard Matières Dangereuses / Need dangerous goods placard:</b>
-      <span class="p-cb"><span class="p-sq"></span> Oui / Yes</span>
-      <span class="p-cb"><span class="p-sq">X</span> Non / No</span>
-      <span><b>Classe / Class:</b> N/A</span>
-    </div>
+        <div class="p-check-grid">
+          <div>
+            <b>Chargement / Loading :</b> Remorque balayée et nettoyée, sans odeur ou parasites
+            <div class="p-cb-row">
+              <span class="p-cb"><span class="p-sq">X</span> oui / yes</span>
+              <span class="p-cb"><span class="p-sq"></span> non / no</span>
+              <span>Initiales : _________</span>
+            </div>
+            <div class="p-nonconf">non-conformité / non-conformity</div>
+          </div>
+          <div>
+            <b>Déchargement / Unloading :</b> Remorque balayée et nettoyée, sans odeur ou parasites
+            <div class="p-cb-row">
+              <span class="p-cb"><span class="p-sq"></span> oui / yes</span>
+              <span class="p-cb"><span class="p-sq"></span> non / no</span>
+              <span>Initiales : _________</span>
+            </div>
+            <div class="p-nonconf">non-conformité / non-conformity</div>
+          </div>
+        </div>
 
-    <div class="p-sec-title">TEMPERATURE</div>
-    <table class="p-table">
-      <thead>
-        <tr>
-          <th style="width:16%;">Location</th>
-          <th style="width:11%;">Date</th>
-          <th style="width:9%;">Heure / Time</th>
-          <th style="width:10%;">Temp. Réglée /<br>Set (°C)</th>
-          <th style="width:10%;">Temp. Réel /<br>Actual (°C)</th>
-          <th style="width:8%;">Fuel</th>
-          <th style="width:13%;">Position</th>
-          <th style="width:11%;">Nom / Name</th>
-          <th style="width:12%;">Signature</th>
-        </tr>
-      </thead>
-      <tbody id="pTableBody"></tbody>
-    </table>
+        <div class="p-dg-row">
+          <b>Besoin Placard Matières Dangereuses / Need dangerous goods placard:</b>
+          <span class="p-cb"><span class="p-sq"></span> Oui / Yes</span>
+          <span class="p-cb"><span class="p-sq">X</span> Non / No</span>
+          <span><b>Classe / Class:</b> N/A</span>
+        </div>
 
-    <div class="p-footer">
-      <div>
-        WPL-FORM-013<br><br>
-        MTL-TR003-F-V1.9<br>
-        MTL-TR004-F-V1.9<br>
-        MTL-TR005-F-V1.9<br>
-        Tous droits réservés. All rights reserved
-      </div>
-      <div style="text-align:center;">
-        Revised date: 05JUL2024
-      </div>
-      <div style="text-align:right;">
-        NIR : <span class="p-nir-line"></span><br>
-        CVOR : <span class="p-nir-line"></span>
+        <div class="p-sec-title">TEMPERATURE</div>
+        <table class="p-table">
+          <thead>
+            <tr>
+              <th style="width:16%;">Location</th>
+              <th style="width:11%;">Date</th>
+              <th style="width:9%;">Heure / Time</th>
+              <th style="width:10%;">Temp. Réglée /<br>Set (°C)</th>
+              <th style="width:10%;">Temp. Réel /<br>Actual (°C)</th>
+              <th style="width:8%;">Fuel</th>
+              <th style="width:13%;">Position</th>
+              <th style="width:11%;">Nom / Name</th>
+              <th style="width:12%;">Signature</th>
+            </tr>
+          </thead>
+          <tbody id="pTableBody"></tbody>
+        </table>
+
+        <div class="p-footer">
+          <div>
+            WPL-FORM-013<br>
+            MTL-TR003-F-V1.9 | MTL-TR004-F-V1.9 | MTL-TR005-F-V1.9<br>
+            Tous droits réservés. All rights reserved
+          </div>
+          <div style="text-align:center;">Revised date: 05JUL2024</div>
+          <div style="text-align:right;">
+            NIR : <span class="p-nir-line"></span><br>
+            CVOR : <span class="p-nir-line"></span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -763,7 +793,6 @@
     function populateAddressBook() {
       const sel = document.getElementById("addrBookSelect");
       const list = appData.addressBook || [];
-      // Fallback: collect unique company+city from previous stops if addressBook sheet is empty
       const items = list.length ? list : [];
       if (!items.length && (appData.stops || []).length) {
         const seen = new Set();
@@ -861,7 +890,6 @@
         ? logs.slice(-25).reverse().map(renderLogRow).join("")
         : `<div style="padding:18px 0;text-align:center;color:var(--muted);font-size:0.84rem;">No temperature logs yet.</div>`;
 
-      // Per-Blue-Sheet Photos (filtered by Trip_ID)
       const tripPhotos = activeTrip ? (appData.photos || []).filter(p => p.Trip_ID === activeTrip.Trip_ID) : [];
       document.getElementById("photosContainer").innerHTML = tripPhotos.length
         ? `<div class="photo-list">` + tripPhotos.slice(-12).reverse().map(p => `<div class="photo-card"><div>${p.Label || "Photo"}</div><a href="${p.Image_URL}" target="_blank">Open ↗</a></div>`).join("") + `</div>`
@@ -932,13 +960,11 @@
       document.getElementById("pSetTemp").innerText = setT;
 
       const rows = [];
-      // 4 Fixed Top Rows
       rows.push({ loc: "Pré-conditionnement / Pre-trip", date: trip.Start_Date || "", time: "", set: setT, act: setT, fuel: trip.Start_Fuel || "", pos: "", name: "", sig: "" });
       rows.push({ loc: "Chargement / Loading", date: trip.Start_Date || "", time: "", set: setT, act: setT, fuel: trip.Start_Fuel || "", pos: "Cariste / F. Lift Driver", name: "", sig: "" });
       rows.push({ loc: "Fin / Finish", date: trip.Start_Date || "", time: "", set: setT, act: setT, fuel: trip.Start_Fuel || "", pos: "Cariste / F. Lift Driver", name: "", sig: "" });
       rows.push({ loc: "Départ / Departure", date: trip.Start_Date || "", time: "", set: setT, act: setT, fuel: trip.Start_Fuel || "", pos: "Superviseur / Supervisor", name: "", sig: "" });
 
-      // EXACTLY 10 Fixed Driver Rows (even if empty)
       for (let i = 0; i < 10; i++) {
         const l = logs[i];
         rows.push({
@@ -954,7 +980,6 @@
         });
       }
 
-      // 2 Fixed Bottom Rows
       rows.push({ loc: "Déchargement / Unloading", date: "", time: "", set: "", act: "", fuel: "", pos: "Cariste / F. Lift Driver", name: "", sig: "" });
       rows.push({ loc: "Fin / Finish", date: "", time: "", set: "", act: "", fuel: "", pos: "Superviseur / Supervisor", name: "", sig: "" });
 
@@ -970,7 +995,11 @@
         <td class="sig">${r.sig}</td>
       </tr>`).join("");
 
-      window.print();
+      document.getElementById("printPreviewModal").classList.remove("hidden");
+    }
+
+    function closePrintPreview() {
+      document.getElementById("printPreviewModal").classList.add("hidden");
     }
 
     async function startTrip() {
