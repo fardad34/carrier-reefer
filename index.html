@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>مانیتورینگ دمای تریلی | فرداد</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Digital Blue Sheet — WPL</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
@@ -20,478 +20,537 @@
     }
     * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, sans-serif;
-      background-color: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
       color: var(--text);
       margin: 0;
-      padding: 16px;
+      padding: 14px;
       display: flex;
       justify-content: center;
     }
     .container {
       width: 100%;
-      max-width: 480px;
+      max-width: 680px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-      transition: border-color 0.3s, box-shadow 0.3s;
-    }
-    .card.alarm-active {
-      border: 2px solid var(--danger);
-      animation: pulseRed 1.2s infinite;
-    }
-    @keyframes pulseRed {
-      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); }
-      70% { box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
-    }
-    .header-row {
+    .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
     }
-    .title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
+    .brand { font-size: 1.05rem; font-weight: 800; color: #fff; }
+    .brand span { color: var(--accent); }
     .badge {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
       padding: 5px 10px;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.15);
+      background: rgba(16,185,129,0.15);
       color: var(--ok);
     }
-    .badge.stale {
-      background: rgba(245, 158, 11, 0.15);
-      color: var(--warn);
-    }
-    .alarm-banner {
-      display: none;
-      background: var(--danger);
-      color: #fff;
-      font-weight: 700;
-      text-align: center;
-      padding: 10px;
-      border-radius: 12px;
-      margin-bottom: 14px;
-      font-size: 0.92rem;
-    }
-    .metrics-grid {
+    .badge.dispatch { background: rgba(56,189,248,0.15); color: var(--accent); }
+    .badge.offline { background: rgba(239,68,68,0.15); color: var(--danger); }
+    .tabs {
       display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 12px;
-      align-items: center;
-      margin: 10px 0 16px;
-    }
-    .temp-display {
-      font-size: 3.4rem;
-      font-weight: 800;
-      color: var(--accent);
-      direction: ltr;
-      text-align: center;
-      line-height: 1.1;
-    }
-    .hum-box {
-      background: #0f172a;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: var(--card);
+      padding: 6px;
       border-radius: 14px;
-      padding: 14px 10px;
-      text-align: center;
+      border: 1px solid var(--border);
     }
-    .hum-label { font-size: 0.8rem; color: var(--muted); }
-    .hum-val { font-size: 1.65rem; font-weight: 700; color: #e2e8f0; direction: ltr; margin-top: 4px; }
-    .time-bar {
-      background: #0f172a;
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.84rem;
+    .tab-btn {
+      background: transparent;
+      border: none;
       color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
+      padding: 10px 6px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .time-ltr { direction: ltr; font-family: monospace; color: #cbd5e1; }
+    .tab-btn.active { background: var(--accent-dark); color: #fff; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.28);
+    }
+    .card h3 { margin: 0 0 12px; font-size: 1rem; color: #e2e8f0; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: #fff;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
     .btn {
       width: 100%;
-      padding: 14px;
+      padding: 12px;
       border: none;
-      border-radius: 14px;
-      font-size: 1rem;
+      border-radius: 12px;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
       background: var(--accent-dark);
       color: #fff;
-      transition: background 0.2s, transform 0.1s;
     }
-    .btn:active { transform: scale(0.99); }
-    .btn:disabled { background: #334155; color: #94a3b8; cursor: not-allowed; }
-    .status-text {
-      text-align: center;
-      font-size: 0.84rem;
-      color: var(--warn);
-      margin-top: 10px;
-      min-height: 20px;
-    }
-    .presets {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin: 12px 0;
-    }
-    .preset-btn {
+    .btn.ok { background: #059669; }
+    .btn.danger { background: #dc2626; }
+    .btn.secondary { background: #1e293b; border: 1px solid var(--border); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .kpi-box {
       background: #0f172a;
-      border: 1px solid var(--border);
-      color: #cbd5e1;
-      padding: 8px 4px;
-      border-radius: 10px;
-      font-size: 0.76rem;
-      cursor: pointer;
-      text-align: center;
-    }
-    .preset-btn:hover { border-color: var(--accent); color: #fff; }
-    .inputs-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .input-group label {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-    .input-group input {
-      width: 100%;
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #0f172a;
-      color: #fff;
-      font-size: 1rem;
-      direction: ltr;
-      text-align: center;
-    }
-    .actions-row {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 10px;
-    }
-    .btn-secondary {
-      background: #1e293b;
-      border: 1px solid var(--border);
-      color: #e2e8f0;
-      padding: 11px;
       border-radius: 12px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
+      padding: 12px;
+      text-align: center;
     }
-    .btn-sound.muted { color: var(--danger); border-color: rgba(239,68,68,0.4); }
-    .chart-wrap { position: relative; height: 210px; width: 100%; margin-top: 10px; }
+    .kpi-label { font-size: 0.74rem; color: var(--muted); }
+    .kpi-val { font-size: 1.35rem; font-weight: 800; color: var(--accent); margin-top: 4px; }
+    .status-msg { font-size: 0.82rem; color: var(--warn); text-align: center; margin-top: 8px; min-height: 18px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+    .table-wrap { overflow-x: auto; }
+    .hidden { display: none !important; }
+    .chart-wrap { position: relative; height: 220px; width: 100%; }
+    .photo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .photo-item {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      font-size: 0.78rem;
+    }
+    .photo-item a { color: var(--accent); text-decoration: none; font-weight: 700; }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- کارت وضعیت لحظه‌ای -->
-    <div class="card" id="mainCard">
-      <div class="header-row">
-        <span class="title">🚛 دمای تریلی یخچالی (SwitchBot)</span>
-        <span class="badge" id="connBadge">در حال بررسی...</span>
-      </div>
-
-      <div class="alarm-banner" id="alarmBanner">🚨 هشدار: دمای تریلی خارج از محدوده مجاز است!</div>
-
-      <div class="metrics-grid">
-        <div class="temp-display" id="tempVal">--.-°C</div>
-        <div class="hum-box">
-          <div class="hum-label">رطوبت داخل کانتینر</div>
-          <div class="hum-val" id="humVal">--%</div>
-        </div>
-      </div>
-
-      <div class="time-bar">
-        <span id="relTime">آخرین گزارش: نامشخص</span>
-        <span class="time-ltr" id="exactTime">--:--</span>
-      </div>
-
-      <button class="btn" id="refreshBtn" onclick="triggerLiveRead()">دریافت گزارش لحظه‌ای از سنسور</button>
-      <div class="status-text" id="statusText"></div>
+    <div class="topbar">
+      <div class="brand">🚛 WPL <span>Digital Blue Sheet</span></div>
+      <div class="badge" id="modeBadge">Loading...</div>
     </div>
 
-    <!-- کارت تنظیم محدوده هشدار -->
-    <div class="card">
-      <div class="header-row" style="margin-bottom:4px;">
-        <span class="title">🔔 تنظیم محدوده مجاز بار</span>
-      </div>
-      <div class="presets">
-        <button class="preset-btn" onclick="applyPreset(-22, -15)">❄️ منجمد<br>(-22 تا -15)</button>
-        <button class="preset-btn" onclick="applyPreset(0, 4)">🥬 یخچالی<br>(0 تا +4)</button>
-        <button class="preset-btn" onclick="applyPreset(10, 20)">📦 محیطی<br>(+10 تا +20)</button>
-      </div>
-      <div class="inputs-row">
-        <div class="input-group">
-          <label>حداقل دما (Min °C)</label>
-          <input type="number" step="0.5" id="minInput" value="-22">
+    <!-- Active Trip Summary (Always visible) -->
+    <div class="card" id="liveSummary">
+      <div class="grid-3">
+        <div class="kpi-box">
+          <div class="kpi-label">Trailer</div>
+          <div class="kpi-val" id="sumTrailer">—</div>
         </div>
-        <div class="input-group">
-          <label>حداکثر دما (Max °C)</label>
-          <input type="number" step="0.5" id="maxInput" value="-15">
+        <div class="kpi-box">
+          <div class="kpi-label">Set / Actual</div>
+          <div class="kpi-val" id="sumTemp">— / —</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Fuel</div>
+          <div class="kpi-val" id="sumFuel">—</div>
         </div>
       </div>
-      <div class="actions-row">
-        <button class="btn-secondary" id="saveAlertBtn" onclick="saveAlertRange()">💾 ذخیره محدوده هشدار</button>
-        <button class="btn-secondary btn-sound" id="soundBtn" onclick="toggleSound()">🔊 صدا: روشن</button>
+      <div style="margin-top:10px;font-size:0.8rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+        <span id="sumDrivers">Drivers: —</span>
+        <span id="sumLoc">Location: —</span>
       </div>
     </div>
 
-    <!-- کارت نمودار ۲۴ گزارش اخیر -->
-    <div class="card">
-      <div class="header-row">
-        <span class="title">📈 روند دما و رطوبت (گزارش‌های اخیر)</span>
+    <!-- Driver Navigation Tabs (Hidden in Dispatch View) -->
+    <div class="tabs" id="driverTabs">
+      <button class="tab-btn active" onclick="showTab('tripTab', this)">Trip</button>
+      <button class="tab-btn" onclick="showTab('logTab', this)">Log Temp</button>
+      <button class="tab-btn" onclick="showTab('stopsTab', this)">Stops</button>
+      <button class="tab-btn" onclick="showTab('photosTab', this)">Photos</button>
+    </div>
+
+    <!-- TAB 1: Trip Management -->
+    <div id="tripTab" class="card">
+      <h3>Active Trip Control</h3>
+      <div class="grid-2">
+        <div>
+          <label>Trailer #</label>
+          <input id="inTrailer" placeholder="e.g. 06018" />
+        </div>
+        <div>
+          <label>Origin</label>
+          <input id="inOrigin" placeholder="e.g. Toronto, ON" />
+        </div>
+        <div>
+          <label>Set Temp (°C)</label>
+          <input id="inSetTemp" type="number" step="0.5" placeholder="20" />
+        </div>
+        <div>
+          <label>Start Fuel</label>
+          <input id="inStartFuel" placeholder="e.g. Full / 7/8" />
+        </div>
+        <div>
+          <label>Driver 1</label>
+          <input id="inDriver1" value="Fardad" />
+        </div>
+        <div>
+          <label>Driver 2 (Co-driver)</label>
+          <input id="inDriver2" placeholder="Optional" />
+        </div>
       </div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+        <input id="inInspect" type="checkbox" style="width:auto;margin:0;" checked />
+        <label style="margin:0;">Pre-trip reefer inspection OK</label>
+      </div>
+      <div class="grid-2">
+        <button class="btn ok" onclick="startTrip()">Start New Trip</button>
+        <button class="btn danger" onclick="endTrip()">End Current Trip</button>
+      </div>
+      <div class="status-msg" id="tripStatus"></div>
+    </div>
+
+    <!-- TAB 2: Log Temperature / GPS -->
+    <div id="logTab" class="card hidden">
+      <h3>Log Reefer Temperature & GPS</h3>
+      <div class="grid-2">
+        <div>
+          <label>Set Temp (°C)</label>
+          <input id="logSetTemp" type="number" step="0.5" placeholder="20" />
+        </div>
+        <div>
+          <label>Actual Temp (°C)</label>
+          <input id="logActualTemp" type="number" step="0.5" placeholder="20.1" />
+        </div>
+        <div>
+          <label>Fuel Level</label>
+          <input id="logFuel" placeholder="e.g. 3/4" />
+        </div>
+        <div>
+          <label>Driver Name</label>
+          <input id="logDriver" value="Fardad" />
+        </div>
+      </div>
+      <label>Location / Highway / City</label>
+      <input id="logLocation" placeholder="e.g. Hwy 11, Kapuskasing, ON" />
+      <div class="grid-2">
+        <button class="btn secondary" onclick="fillGPS()">📍 Auto-Fill GPS</button>
+        <button class="btn" onclick="submitLog()">Save Log to Sheet</button>
+      </div>
+      <input type="hidden" id="logLat" />
+      <input type="hidden" id="logLng" />
+      <div class="status-msg" id="logStatus"></div>
+    </div>
+
+    <!-- TAB 3: Stops -->
+    <div id="stopsTab" class="card hidden">
+      <h3>Add Delivery Stop</h3>
+      <div class="grid-2">
+        <div>
+          <label>Order #</label>
+          <input id="stOrder" type="number" value="1" />
+        </div>
+        <div>
+          <label>Seal #</label>
+          <input id="stSeal" placeholder="e.g. R5323007" />
+        </div>
+      </div>
+      <label>Company Name</label>
+      <input id="stCompany" placeholder="Warehouse / Pharmacy Name" />
+      <label>City / Province</label>
+      <input id="stCity" placeholder="e.g. Vancouver, BC" />
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+        <input id="stSaveAB" type="checkbox" style="width:auto;margin:0;" />
+        <label style="margin:0;">Save to Address Book</label>
+      </div>
+      <button class="btn" onclick="addStop()">Add Stop</button>
+      <div class="status-msg" id="stopStatus"></div>
+
+      <h3 style="margin-top:16px;">Stops for Active Trip</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Company</th><th>City</th><th>Seal</th></tr></thead>
+          <tbody id="stopsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 4: Photos -->
+    <div id="photosTab" class="card hidden">
+      <h3>Upload Blue Sheet / Reefer Photo</h3>
+      <label>Label</label>
+      <input id="phLabel" placeholder="e.g. Seal / Fuel Gauge / BOL" />
+      <input id="phFile" type="file" accept="image/*" capture="environment" />
+      <button class="btn" onclick="uploadPhoto()">Upload to Google Drive</button>
+      <div class="status-msg" id="photoStatus"></div>
+    </div>
+
+    <!-- Chart (Visible in both Driver & Dispatch) -->
+    <div class="card">
+      <h3>Temperature Trend</h3>
       <div class="chart-wrap">
-        <canvas id="trendChart"></canvas>
+        <canvas id="tempChart"></canvas>
       </div>
+    </div>
+
+    <!-- Recent Logs Table (Visible in both Driver & Dispatch) -->
+    <div class="card">
+      <h3>Recent Temperature & GPS Logs</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Date/Time</th><th>Set</th><th>Actual</th><th>Fuel</th><th>Location</th><th>Map</th></tr>
+          </thead>
+          <tbody id="logsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Uploaded Photos Gallery (Visible in both Driver & Dispatch) -->
+    <div class="card">
+      <h3>Uploaded Photos</h3>
+      <div class="photo-grid" id="photosGrid"></div>
     </div>
   </div>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbz3ULGYH3GXJR9Kx-lj6uPIPcdIWbgl1i6UQlpaB_dBfHMk0lHmepP4EWAMieCbuqr0/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbx0ciTgo9Xz6n45rHKNPgbxPDzgf64vcUq86ANTO1oXUMUkHzU0LKQg-MyYSlmUcyQTMQ/exec";
+    const isDispatch = new URLSearchParams(window.location.search).get("view") === "dispatch";
 
-    let soundEnabled = true;
-    let trendChart = null;
-    let currentTemp = null;
+    let appData = { trips: [], stops: [], logs: [], photos: [] };
+    let activeTrip = null;
+    let tempChart = null;
 
-    const savedMin = localStorage.getItem("reefer_min");
-    const savedMax = localStorage.getItem("reefer_max");
-    if (savedMin !== null) document.getElementById("minInput").value = savedMin;
-    if (savedMax !== null) document.getElementById("maxInput").value = savedMax;
-
-    function applyPreset(min, max) {
-      document.getElementById("minInput").value = min;
-      document.getElementById("maxInput").value = max;
-      saveAlertRange();
+    if (isDispatch) {
+      document.getElementById("modeBadge").innerText = "Dispatch View (Read-Only)";
+      document.getElementById("modeBadge").classList.add("dispatch");
+      document.getElementById("driverTabs").classList.add("hidden");
+      document.getElementById("tripTab").classList.add("hidden");
+    } else {
+      document.getElementById("modeBadge").innerText = "Driver Mode • LIVE";
     }
 
-    function toggleSound() {
-      soundEnabled = !soundEnabled;
-      const btn = document.getElementById("soundBtn");
-      btn.innerText = soundEnabled ? "🔊 صدا: روشن" : "🔇 صدا: بی‌صدا";
-      btn.classList.toggle("muted", !soundEnabled);
-    }
-
-    function playWarningBeep() {
-      if (!soundEnabled) return;
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(880, ctx.currentTime);
-        gain.gain.setValueAtTime(0.25, ctx.currentTime);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.35);
-      } catch (e) {}
-    }
-
-    function checkAlarmState() {
-      if (currentTemp === null || isNaN(currentTemp)) return;
-      const min = parseFloat(document.getElementById("minInput").value);
-      const max = parseFloat(document.getElementById("maxInput").value);
-      const card = document.getElementById("mainCard");
-      const banner = document.getElementById("alarmBanner");
-
-      if ((!isNaN(min) && currentTemp < min) || (!isNaN(max) && currentTemp > max)) {
-        card.classList.add("alarm-active");
-        banner.style.display = "block";
-        playWarningBeep();
-      } else {
-        card.classList.remove("alarm-active");
-        banner.style.display = "none";
-      }
-    }
-
-    async function saveAlertRange() {
-      const min = parseFloat(document.getElementById("minInput").value);
-      const max = parseFloat(document.getElementById("maxInput").value);
-      if (isNaN(min) || isNaN(max)) return;
-
-      localStorage.setItem("reefer_min", min);
-      localStorage.setItem("reefer_max", max);
-      checkAlarmState();
-
-      const btn = document.getElementById("saveAlertBtn");
-      btn.innerText = "در حال ذخیره...";
-      try {
-        await fetch(`${API_URL}?setAlert=1&min=${min}&max=${max}`);
-        btn.innerText = "✅ ذخیره شد";
-      } catch (e) {
-        btn.innerText = "⚠️ ذخیره محلی شد";
-      }
-      setTimeout(() => { btn.innerText = "💾 ذخیره محدوده هشدار"; }, 2500);
-    }
-
-    function updateFreshnessBadge(updatedStr) {
-      const badge = document.getElementById("connBadge");
-      const rel = document.getElementById("relTime");
-      if (!updatedStr) return;
-
-      const dt = new Date(updatedStr.replace(" ", "T"));
-      if (isNaN(dt.getTime())) {
-        rel.innerText = "آخرین ثبت: " + updatedStr;
-        return;
-      }
-
-      const diffMins = Math.floor((Date.now() - dt.getTime()) / 60000);
-      if (diffMins < 1) rel.innerText = "همین الان آپدیت شد";
-      else if (diffMins < 60) rel.innerText = `${diffMins} دقیقه پیش`;
-      else rel.innerText = `${(diffMins / 60).toFixed(1)} ساعت پیش`;
-
-      if (diffMins > 150) {
-        badge.innerText = "⚠️ تاخیر در ارسال";
-        badge.classList.add("stale");
-      } else {
-        badge.innerText = "● آنلاین";
-        badge.classList.remove("stale");
-      }
-    }
-
-    function renderChart(history) {
-      if (!history || !history.length) return;
-      const labels = history.map(item => item.timestamp.slice(11, 16));
-      const temps = history.map(item => item.temp);
-      const hums = history.map(item => item.humidity);
-
-      const ctx = document.getElementById("trendChart").getContext("2d");
-      if (trendChart) {
-        trendChart.data.labels = labels;
-        trendChart.data.datasets[0].data = temps;
-        trendChart.data.datasets[1].data = hums;
-        trendChart.update();
-        return;
-      }
-
-      trendChart = new Chart(ctx, {
-        type: "line",
-        data: {
-          labels: labels,
-          datasets: [
-            {
-              label: "دما (°C)",
-              data: temps,
-              borderColor: "#38bdf8",
-              backgroundColor: "rgba(56, 189, 248, 0.15)",
-              tension: 0.35,
-              fill: true,
-              yAxisID: "y"
-            },
-            {
-              label: "رطوبت (%)",
-              data: hums,
-              borderColor: "#10b981",
-              borderDash: [4, 4],
-              tension: 0.35,
-              yAxisID: "y1"
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { labels: { color: "#cbd5e1", font: { size: 11 } } } },
-          scales: {
-            x: { ticks: { color: "#94a3b8", font: { size: 10 } }, grid: { color: "#1e293b" } },
-            y: { position: "left", ticks: { color: "#38bdf8" }, grid: { color: "#1e293b" } },
-            y1: { position: "right", ticks: { color: "#10b981" }, grid: { drawOnChartArea: false } }
-          }
-        }
+    function showTab(tabId, btn) {
+      ["tripTab", "logTab", "stopsTab", "photosTab"].forEach(id => {
+        document.getElementById(id).classList.toggle("hidden", id !== tabId);
       });
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
     }
 
-    async function fetchTelemetry() {
+    async function loadAll() {
       try {
-        const res = await fetch(API_URL);
-        const data = await res.json();
-
-        if (data.temp !== "" && data.temp !== undefined) {
-          currentTemp = parseFloat(data.temp);
-          document.getElementById("tempVal").innerText = currentTemp.toFixed(1) + "°C";
-        }
-        if (data.humidity !== "" && data.humidity !== undefined) {
-          document.getElementById("humVal").innerText = data.humidity + "%";
-        }
-        if (data.updatedAt) {
-          document.getElementById("exactTime").innerText = data.updatedAt.slice(5, 16);
-          updateFreshnessBadge(data.updatedAt);
-        }
-        if (localStorage.getItem("reefer_min") === null && data.minTemp !== undefined) {
-          document.getElementById("minInput").value = data.minTemp;
-        }
-        if (localStorage.getItem("reefer_max") === null && data.maxTemp !== undefined) {
-          document.getElementById("maxInput").value = data.maxTemp;
-        }
-
-        checkAlarmState();
-        renderChart(data.history);
-        return data;
-      } catch (e) {
-        document.getElementById("statusText").innerText = "خطا در دریافت اطلاعات از سرور گوگل";
+        const res = await fetch(API_URL + "?action=getAll");
+        const json = await res.json();
+        if (!json.ok) throw new Error("API error");
+        appData = json.data;
+        activeTrip = (appData.trips || []).find(t => t.Status === "LIVE") || null;
+        renderUI();
+      } catch (err) {
+        const b = document.getElementById("modeBadge");
+        b.innerText = "Offline / Retry";
+        b.classList.add("offline");
       }
     }
 
-    async function triggerLiveRead() {
-      const btn = document.getElementById("refreshBtn");
-      const status = document.getElementById("statusText");
-      btn.disabled = true;
-      let sec = 35;
-      status.innerText = `در حال ارسال فرمان به هاب ESP32... (${sec} ثانیه)`;
+    async function postAction(payload) {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return res.json();
+    }
 
-      const timer = setInterval(() => {
-        sec--;
-        if (sec > 0) status.innerText = `منتظر پاسخ سنسور SwitchBot... (${sec} ثانیه)`;
-      }, 1000);
+    function renderUI() {
+      const logs = activeTrip
+        ? appData.logs.filter(l => l.Trip_ID === activeTrip.Trip_ID)
+        : appData.logs;
+      const latest = logs.length ? logs[logs.length - 1] : null;
 
-      try {
-        await fetch(`${API_URL}?trigger=1`);
-        let attempts = 0;
-        const poller = setInterval(async () => {
-          attempts++;
-          const data = await fetchTelemetry();
-          if (data && !data.pending) {
-            clearInterval(poller);
-            clearInterval(timer);
-            status.innerText = "✅ دمای زنده با موفقیت دریافت شد!";
-            btn.disabled = false;
-            setTimeout(() => { status.innerText = ""; }, 4000);
-          } else if (attempts >= 8) {
-            clearInterval(poller);
-            clearInterval(timer);
-            status.innerText = "فرمان ارسال شد؛ به محض اتصال هاب آپدیت می‌شود.";
-            btn.disabled = false;
+      document.getElementById("sumTrailer").innerText = activeTrip ? activeTrip.Trailer : "—";
+      document.getElementById("sumTemp").innerText =
+        (latest ? latest.Set_Temp : (activeTrip ? activeTrip.Set_Temp : "—")) +
+        " / " + (latest ? latest.Actual_Temp + "°C" : "—");
+      document.getElementById("sumFuel").innerText = latest && latest.Fuel ? latest.Fuel : (activeTrip ? activeTrip.Start_Fuel : "—");
+      document.getElementById("sumDrivers").innerText = activeTrip
+        ? "Drivers: " + activeTrip.Driver_1 + (activeTrip.Driver_2 ? " / " + activeTrip.Driver_2 : "")
+        : "Drivers: No Active Trip";
+      document.getElementById("sumLoc").innerText = latest && latest.Location ? "Location: " + latest.Location : "Location: —";
+
+      if (activeTrip && !document.getElementById("logSetTemp").value) {
+        document.getElementById("logSetTemp").value = activeTrip.Set_Temp;
+      }
+
+      // Stops table
+      const stops = activeTrip
+        ? appData.stops.filter(s => s.Trip_ID === activeTrip.Trip_ID)
+        : appData.stops;
+      document.getElementById("stopsBody").innerHTML = stops.map(s =>
+        `<tr><td>${s.Order_Num}</td><td>${s.Company_Name}</td><td>${s.City}</td><td>${s.Seal_Num || ""}</td></tr>`
+      ).join("") || `<tr><td colspan="4" style="color:var(--muted);">No stops yet</td></tr>`;
+
+      // Logs table (latest first)
+      const recent = logs.slice(-25).reverse();
+      document.getElementById("logsBody").innerHTML = recent.map(l => {
+        const mapLink = (l.Lat && l.Lng)
+          ? `<a href="https://maps.google.com/?q=${l.Lat},${l.Lng}" target="_blank" style="color:var(--accent);">Map</a>`
+          : "—";
+        return `<tr><td>${l.Date || ""} ${l.Time || ""}</td><td>${l.Set_Temp ?? ""}</td><td>${l.Actual_Temp ?? ""}</td><td>${l.Fuel || ""}</td><td>${l.Location || ""}</td><td>${mapLink}</td></tr>`;
+      }).join("") || `<tr><td colspan="6" style="color:var(--muted);">No logs yet</td></tr>`;
+
+      // Photos grid
+      const photos = (appData.photos || []).slice(-10).reverse();
+      document.getElementById("photosGrid").innerHTML = photos.map(p =>
+        `<div class="photo-item"><div>${p.Label || "Photo"}</div><a href="${p.Image_URL}" target="_blank">Open Image ↗</a></div>`
+      ).join("") || `<div style="color:var(--muted);font-size:0.8rem;">No photos uploaded yet</div>`;
+
+      // Chart
+      const chartLogs = logs.slice(-30);
+      const labels = chartLogs.map(l => (l.Time || "").toString().slice(0, 5));
+      const setData = chartLogs.map(l => Number(l.Set_Temp));
+      const actData = chartLogs.map(l => Number(l.Actual_Temp));
+      const ctx = document.getElementById("tempChart").getContext("2d");
+      if (tempChart) {
+        tempChart.data.labels = labels;
+        tempChart.data.datasets[0].data = actData;
+        tempChart.data.datasets[1].data = setData;
+        tempChart.update();
+      } else {
+        tempChart = new Chart(ctx, {
+          type: "line",
+          data: {
+            labels,
+            datasets: [
+              { label: "Actual (°C)", data: actData, borderColor: "#38bdf8", tension: 0.3, fill: false },
+              { label: "Set (°C)", data: setData, borderColor: "#f59e0b", borderDash: [4, 4], tension: 0.3, fill: false }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: "#cbd5e1" } } },
+            scales: {
+              x: { ticks: { color: "#94a3b8" }, grid: { color: "#1e293b" } },
+              y: { ticks: { color: "#94a3b8" }, grid: { color: "#1e293b" } }
+            }
           }
-        }, 5000);
-      } catch (e) {
-        clearInterval(timer);
-        status.innerText = "خطا در ارسال فرمان لحظه‌ای";
-        btn.disabled = false;
+        });
       }
     }
 
-    fetchTelemetry();
-    setInterval(fetchTelemetry, 60000);
+    async function startTrip() {
+      const msg = document.getElementById("tripStatus");
+      msg.innerText = "Starting trip...";
+      const res = await postAction({
+        action: "startTrip",
+        trailer: document.getElementById("inTrailer").value.trim(),
+        origin: document.getElementById("inOrigin").value.trim(),
+        setTemp: document.getElementById("inSetTemp").value,
+        startFuel: document.getElementById("inStartFuel").value.trim(),
+        driver1: document.getElementById("inDriver1").value.trim(),
+        driver2: document.getElementById("inDriver2").value.trim(),
+        inspectionOk: document.getElementById("inInspect").checked
+      });
+      msg.innerText = res.ok ? "✅ Trip started: " + res.tripId : "❌ " + res.error;
+      loadAll();
+    }
+
+    async function endTrip() {
+      if (!activeTrip) {
+        document.getElementById("tripStatus").innerText = "No active trip to end.";
+        return;
+      }
+      const msg = document.getElementById("tripStatus");
+      msg.innerText = "Ending trip...";
+      const res = await postAction({ action: "endTrip", tripId: activeTrip.Trip_ID });
+      msg.innerText = res.ok ? "✅ Trip archived." : "❌ " + res.error;
+      loadAll();
+    }
+
+    function fillGPS() {
+      const msg = document.getElementById("logStatus");
+      if (!navigator.geolocation) {
+        msg.innerText = "GPS not supported on this browser.";
+        return;
+      }
+      msg.innerText = "Getting GPS...";
+      navigator.geolocation.getCurrentPosition(pos => {
+        document.getElementById("logLat").value = pos.coords.latitude.toFixed(5);
+        document.getElementById("logLng").value = pos.coords.longitude.toFixed(5);
+        if (!document.getElementById("logLocation").value) {
+          document.getElementById("logLocation").value = pos.coords.latitude.toFixed(4) + ", " + pos.coords.longitude.toFixed(4);
+        }
+        msg.innerText = "✅ GPS captured.";
+      }, () => { msg.innerText = "⚠️ Could not get GPS location."; });
+    }
+
+    async function submitLog() {
+      const msg = document.getElementById("logStatus");
+      msg.innerText = "Saving...";
+      const res = await postAction({
+        action: "logTemp",
+        tripId: activeTrip ? activeTrip.Trip_ID : "",
+        setTemp: document.getElementById("logSetTemp").value,
+        actualTemp: document.getElementById("logActualTemp").value,
+        fuel: document.getElementById("logFuel").value.trim(),
+        driverName: document.getElementById("logDriver").value.trim(),
+        location: document.getElementById("logLocation").value.trim(),
+        lat: document.getElementById("logLat").value,
+        lng: document.getElementById("logLng").value,
+        source: "WebApp"
+      });
+      msg.innerText = res.ok ? "✅ Log saved to Google Sheet." : "❌ " + res.error;
+      loadAll();
+    }
+
+    async function addStop() {
+      const msg = document.getElementById("stopStatus");
+      msg.innerText = "Adding stop...";
+      const res = await postAction({
+        action: "addStop",
+        tripId: activeTrip ? activeTrip.Trip_ID : "",
+        orderNum: document.getElementById("stOrder").value,
+        companyName: document.getElementById("stCompany").value.trim(),
+        city: document.getElementById("stCity").value.trim(),
+        sealNum: document.getElementById("stSeal").value.trim(),
+        saveToAddressBook: document.getElementById("stSaveAB").checked
+      });
+      msg.innerText = res.ok ? "✅ Stop added." : "❌ " + res.error;
+      loadAll();
+    }
+
+    function uploadPhoto() {
+      const fileInput = document.getElementById("phFile");
+      const msg = document.getElementById("photoStatus");
+      if (!fileInput.files || !fileInput.files[0]) {
+        msg.innerText = "Please choose a photo first.";
+        return;
+      }
+      msg.innerText = "Uploading...";
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const res = await postAction({
+          action: "uploadPhoto",
+          tripId: activeTrip ? activeTrip.Trip_ID : "",
+          stopId: "",
+          label: document.getElementById("phLabel").value.trim() || "blue_sheet_photo.jpg",
+          base64: reader.result,
+          type: "manual"
+        });
+        msg.innerText = res.ok ? "✅ Uploaded to Drive." : "❌ " + res.error;
+        loadAll();
+      };
+      reader.readAsDataURL(fileInput.files[0]);
+    }
+
+    loadAll();
+    setInterval(loadAll, 60000);
   </script>
 </body>
 </html>
