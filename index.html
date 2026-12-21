@@ -235,7 +235,7 @@
     .hidden { display: none !important; }
 
     /* =====================================================================
-       IN-APP PREVIEW: EXACT TEAL WPL-FORM-013 (WILLIAMS PHARMALOGISTIQUE)
+       IN-APP PREVIEW: EXACT TEAL WPL-FORM-013 (WILLIAMS PHARMALOGISTICS)
        ON PRINT: FULL 1-PAGE CLEAN WHITE PAPER (NO DARK INK FILL)
     ===================================================================== */
     #printPreviewModal {
@@ -259,7 +259,7 @@
       display: flex; flex-direction: column; justify-content: space-between;
     }
     .p-top {
-      display: grid; grid-template-columns: 1.25fr 1.1fr 0.85fr 0.85fr;
+      display: grid; grid-template-columns: 1.35fr 1.05fr 0.85fr 0.85fr;
       align-items: center; gap: 6px; margin-bottom: 8px;
     }
     .p-top-box { border: 1px solid #2c5e63; padding: 3px 6px; background: rgba(255,255,255,0.18); }
@@ -332,7 +332,6 @@
       <div class="hero-inner">
         <div class="top-bar-row">
           <div class="pwa-pill">PWA Ready</div>
-          <!-- Mode switcher is HIDDEN automatically when opened via ?view=dispatch -->
           <div class="mode-switch" id="modeSwitchWrap">
             <button class="mode-btn active" id="btnModeDriver" onclick="setMode('driver')">Driver View (3 Tabs)</button>
             <button class="mode-btn" id="btnModeDispatch" onclick="setMode('dispatch')">Dispatch View (Archive)</button>
@@ -347,7 +346,7 @@
                 <span class="brand-title">Digital Blue Sheet</span>
                 <span class="access-badge" id="accessBadge">Driver Access</span>
               </div>
-              <div class="brand-sub">Williams Pharmalogistique • WPL-FORM-013 • Automated Reefer Log</div>
+              <div class="brand-sub">Williams Pharmalogistics • WPL-FORM-013 • Automated Reefer Log</div>
             </div>
           </div>
           <div class="clock-box">
@@ -356,7 +355,6 @@
           </div>
         </div>
 
-        <!-- 3 Driver Tabs -->
         <div class="driver-tabs" id="driverTabs">
           <button class="dtab active" onclick="openDriverTab('bolTab', this)">1. Bill of Lading</button>
           <button class="dtab" onclick="openDriverTab('tempTab', this)">2. Temperature Log</button>
@@ -367,29 +365,15 @@
 
     <!-- ==================== DRIVER VIEW ==================== -->
     <div id="driverView" class="main-container">
-
-      <!-- TAB 1: Bill of Lading -->
       <div id="bolTab">
         <div class="stack-col">
           <!-- 1. Top Summary Card (Stops ONLY appear here) -->
           <div class="card">
             <div class="summary-grid">
-              <div>
-                <div class="sum-label">Trailer #</div>
-                <div class="sum-val" id="sumTrailer">—</div>
-              </div>
-              <div>
-                <div class="sum-label">Origin</div>
-                <div class="sum-val" id="sumOrigin">—</div>
-              </div>
-              <div>
-                <div class="sum-label">Team Drivers</div>
-                <div class="sum-val" id="sumDrivers">Fardad</div>
-              </div>
-              <div>
-                <div class="sum-label">Set Temp</div>
-                <div class="sum-val blue" id="sumSetTemp">— °C</div>
-              </div>
+              <div><div class="sum-label">Trailer #</div><div class="sum-val" id="sumTrailer">—</div></div>
+              <div><div class="sum-label">Origin</div><div class="sum-val" id="sumOrigin">—</div></div>
+              <div><div class="sum-label">Team Drivers</div><div class="sum-val" id="sumDrivers">Fardad</div></div>
+              <div><div class="sum-label">Set Temp</div><div class="sum-val blue" id="sumSetTemp">— °C</div></div>
             </div>
             <div class="live-pill"><span class="dot"></span> <span id="tripLiveText">LIVE Trip</span></div>
             <div class="stop-boxes-wrap" id="summaryStopsBoxes"></div>
@@ -421,14 +405,12 @@
               <h3 class="card-title">Delivery Stops & Seals</h3>
               <span class="card-note">Unique Seal # per Stop</span>
             </div>
-
             <div class="field">
               <label>Saved Address Book (Quick Select)</label>
               <select id="addrBookSelect" onchange="applyAddressBook()">
                 <option value="">— Select from saved addresses —</option>
               </select>
             </div>
-
             <div class="form-grid">
               <div class="field"><label>Company Name</label><input id="stCompany" placeholder="McKesson / Williams" /></div>
               <div class="field"><label>City, Province</label><input id="stCity" placeholder="Winnipeg, MB" /></div>
@@ -439,8 +421,6 @@
             </div>
             <button class="btn btn-primary" onclick="addStop()">+ Add Delivery Stop</button>
             <div class="status-toast" id="stopToast"></div>
-
-            <!-- Independent End Current Trip Button -->
             <div style="margin-top:16px;padding-top:16px;border-top:1.5px solid var(--border);">
               <button class="btn btn-danger-outline" onclick="endTrip()">⏹ End Current Trip & Archive Blue Sheet</button>
             </div>
@@ -451,17 +431,10 @@
       <!-- TAB 2: Temperature Log -->
       <div id="tempTab" class="hidden">
         <div class="stack-col">
-          <!-- Summary with Real Analog Fuel Gauge & Color-Coded Actual Temp -->
           <div class="card">
             <div class="summary-grid three">
-              <div>
-                <div class="sum-label">Set Temp</div>
-                <div class="sum-val blue big" id="t2SetTemp">— °C</div>
-              </div>
-              <div>
-                <div class="sum-label">Actual Reefer</div>
-                <div class="sum-val big" id="t2ActTemp">— °C</div>
-              </div>
+              <div><div class="sum-label">Set Temp</div><div class="sum-val blue big" id="t2SetTemp">— °C</div></div>
+              <div><div class="sum-label">Actual Reefer</div><div class="sum-val big" id="t2ActTemp">— °C</div></div>
               <div>
                 <div class="sum-label">Fuel Level</div>
                 <div class="fuel-gauge-wrap">
@@ -482,11 +455,7 @@
                 <span class="card-note">Tap city for Satellite Map</span>
               </div>
               <div class="table-head">
-                <div>Location</div>
-                <div>Date</div>
-                <div>Time</div>
-                <div style="text-align:right;">°C</div>
-                <div style="text-align:right;">Fuel</div>
+                <div>Location</div><div>Date</div><div>Time</div><div style="text-align:right;">°C</div><div style="text-align:right;">Fuel</div>
               </div>
               <div id="driverLogsList"></div>
             </div>
@@ -494,14 +463,10 @@
             <div class="stack-col">
               <div class="card">
                 <h3 class="card-title" style="margin-bottom:4px;">Attached Photos & Reefer Snapshots</h3>
-                <div style="font-size:0.8rem;color:var(--muted);margin-bottom:14px;">
-                  Saved per Blue Sheet (Trip & Stop history only — not printed on PDF form).
-                </div>
+                <div style="font-size:0.8rem;color:var(--muted);margin-bottom:14px;">Saved per Blue Sheet (Trip & Stop history only — not printed on PDF form).</div>
                 <input type="file" id="phFile" accept="image/*" capture="environment" class="hidden" onchange="uploadSelectedPhoto()" />
                 <button class="btn btn-soft" id="addPhotoBtn" onclick="document.getElementById('phFile').click()">📷 + Upload Photo to This Blue Sheet</button>
-                <div id="photosContainer">
-                  <div class="empty-box">No photos attached to this Blue Sheet yet.</div>
-                </div>
+                <div id="photosContainer"><div class="empty-box">No photos attached to this Blue Sheet yet.</div></div>
                 <div class="status-toast" id="photoToast"></div>
               </div>
 
@@ -523,9 +488,7 @@
             <div class="card-header" style="margin-bottom:8px;">
               <div>
                 <h3 class="card-title">Device Diagnostics & Connectivity</h3>
-                <div style="font-size:0.82rem;color:var(--muted);margin-top:4px;">
-                  Live path from SwitchBot sensor to Digital Blue Sheet & ESP32-CAM status.
-                </div>
+                <div style="font-size:0.82rem;color:var(--muted);margin-top:4px;">Live path from SwitchBot sensor to Digital Blue Sheet & ESP32-CAM status.</div>
               </div>
               <button class="btn btn-primary" style="width:auto;padding:11px 18px;" onclick="runDiagnostics()">↻ Run Diagnostics</button>
             </div>
@@ -535,21 +498,9 @@
           <div class="card">
             <h3 class="card-title" style="margin-bottom:14px;">Connection Path</h3>
             <div class="diag-grid">
-              <div class="diag-item">
-                <div class="diag-name">SwitchBot 5F</div>
-                <div class="diag-sub">Outdoor Meter (BLE Sensor)</div>
-                <span class="diag-badge">Connected</span>
-              </div>
-              <div class="diag-item pending">
-                <div class="diag-name">Hub Mini / ESP32</div>
-                <div class="diag-sub">Wi-Fi Bridge → Apps Script</div>
-                <span class="diag-badge">Online</span>
-              </div>
-              <div class="diag-item pending">
-                <div class="diag-name">Google Sheet Backend</div>
-                <div class="diag-sub">BlueSheet-WPL Live Sync</div>
-                <span class="diag-badge" id="diagSheet">Checking...</span>
-              </div>
+              <div class="diag-item"><div class="diag-name">SwitchBot 5F</div><div class="diag-sub">Outdoor Meter (BLE Sensor)</div><span class="diag-badge">Connected</span></div>
+              <div class="diag-item pending"><div class="diag-name">Hub Mini / ESP32</div><div class="diag-sub">Wi-Fi Bridge → Apps Script</div><span class="diag-badge">Online</span></div>
+              <div class="diag-item pending"><div class="diag-name">Google Sheet Backend</div><div class="diag-sub">BlueSheet-WPL Live Sync</div><span class="diag-badge" id="diagSheet">Checking...</span></div>
             </div>
           </div>
         </div>
@@ -577,49 +528,25 @@
             <div class="stop-pills" id="dispatchStopsPills"></div>
             <div class="seal-chip" id="dispatchSealChip">Seal #— • Status: Current</div>
           </div>
-
           <div class="grid-layout two-col-equal">
             <div class="temp-kpi">
-              <div>
-                <div class="temp-kpi-label">SET TEMPERATURE</div>
-                <div class="temp-kpi-big t-blue" id="dispSetTemp">+20.0 °C</div>
-              </div>
-              <div style="text-align:right;">
-                <div style="font-size:0.78rem;font-weight:800;color:#334155;">Target Range</div>
-                <div style="font-size:0.82rem;color:var(--muted);margin-top:4px;" id="dispRange">18.0°C – 20.0°C</div>
-              </div>
+              <div><div class="temp-kpi-label">SET TEMPERATURE</div><div class="temp-kpi-big t-blue" id="dispSetTemp">+20.0 °C</div></div>
+              <div style="text-align:right;"><div style="font-size:0.78rem;font-weight:800;color:#334155;">Target Range</div><div style="font-size:0.82rem;color:var(--muted);margin-top:4px;" id="dispRange">18.0°C – 20.0°C</div></div>
             </div>
-
             <div class="temp-kpi">
-              <div>
-                <div class="temp-kpi-label">ACTUAL TEMPERATURE <span class="switchbot-chip">● SwitchBot</span></div>
-                <div class="temp-kpi-big" id="dispActTemp">— °C</div>
-              </div>
-              <div style="text-align:right;">
-                <div style="font-size:0.78rem;font-weight:800;color:#334155;">Last Reading</div>
-                <div style="font-size:0.82rem;color:var(--muted);margin-top:4px;" id="dispLastTime">—</div>
-              </div>
+              <div><div class="temp-kpi-label">ACTUAL TEMPERATURE <span class="switchbot-chip">● SwitchBot</span></div><div class="temp-kpi-big" id="dispActTemp">— °C</div></div>
+              <div style="text-align:right;"><div style="font-size:0.78rem;font-weight:800;color:#334155;">Last Reading</div><div style="font-size:0.82rem;color:var(--muted);margin-top:4px;" id="dispLastTime">—</div></div>
             </div>
           </div>
-
           <div class="card">
             <h3 class="card-title" id="dispTableTitle" style="margin-bottom:6px;">Blue Sheet</h3>
             <div style="font-size:0.8rem;color:var(--muted);margin-bottom:12px;">Tap any location to open Google Maps Satellite View</div>
-            <div class="table-head">
-              <div>Location</div>
-              <div>Date</div>
-              <div>Time</div>
-              <div style="text-align:right;">°C</div>
-              <div style="text-align:right;">Fuel</div>
-            </div>
+            <div class="table-head"><div>Location</div><div>Date</div><div>Time</div><div style="text-align:right;">°C</div><div style="text-align:right;">Fuel</div></div>
             <div id="dispLogsList"></div>
           </div>
-
           <div class="card">
             <h3 class="card-title" style="margin-bottom:8px;">Archived Photos for This Blue Sheet</h3>
-            <div id="dispPhotosContainer">
-              <div class="empty-box">No photos attached to this trip.</div>
-            </div>
+            <div id="dispPhotosContainer"><div class="empty-box">No photos attached to this trip.</div></div>
           </div>
         </div>
       </div>
@@ -640,8 +567,7 @@
         <div class="field"><label>Driver Name</label><input id="logDriver" value="Fardad" /></div>
       </div>
       <div class="field"><label>Location (City / Highway)</label><input id="logLocation" placeholder="Winnipeg, MB" /></div>
-      <input type="hidden" id="logLat" />
-      <input type="hidden" id="logLng" />
+      <input type="hidden" id="logLat" /><input type="hidden" id="logLng" />
       <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:10px;">
         <button class="btn btn-outline" onclick="fillGPS()">📍 Auto-Fill GPS</button>
         <button class="btn btn-primary" onclick="submitLog()">Save Entry</button>
@@ -661,26 +587,22 @@
       <div id="printForm">
         <div>
           <div class="p-top">
-            <!-- Official Williams Pharmalogistique SVG Logo -->
+            <!-- EXACT Official Williams Pharmalogistics SVG Logo (Two Diagonal Yellow Highway Stripes) -->
             <div>
-              <svg viewBox="0 0 210 56" width="165" height="44" xmlns="http://www.w3.org/2000/svg">
-                <text x="2" y="34" font-family="Arial Black, Helvetica, sans-serif" font-size="33" font-weight="900" font-style="italic" fill="#0b2d36" letter-spacing="-1">Williams</text>
-                <polygon points="88,36 160,36 154,42 84,42" fill="#eab308"/>
-                <text x="64" y="51" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" font-style="italic" fill="#0b2d36">pharmalogistique</text>
+              <svg viewBox="0 0 280 86" width="210" height="64" xmlns="http://www.w3.org/2000/svg">
+                <!-- Left diagonal yellow highway stripe -->
+                <polygon points="62,74 114,74 228,4 218,4" fill="#facc15"/>
+                <!-- Right diagonal yellow highway stripe -->
+                <polygon points="122,74 156,74 242,4 233,4" fill="#facc15"/>
+                <!-- Williams bold italic wordmark -->
+                <text x="6" y="54" font-family="'Arial Black', Arial, Helvetica, sans-serif" font-size="45" font-weight="900" font-style="italic" fill="#061428" letter-spacing="-1.5">Williams</text>
+                <!-- pharmalogistics subtitle -->
+                <text x="115" y="71" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="800" font-style="italic" fill="#061428">pharmalogistics</text>
               </svg>
             </div>
-            <div class="p-top-box">
-              <div class="p-top-lbl"># Remorque / Trailer #</div>
-              <div class="p-top-val" id="pTrailer">—</div>
-            </div>
-            <div class="p-top-box">
-              <div class="p-top-lbl">Date</div>
-              <div class="p-top-val" id="pDate">—</div>
-            </div>
-            <div class="p-top-box">
-              <div class="p-top-lbl">Heure / Time</div>
-              <div class="p-top-val" id="pTime">—</div>
-            </div>
+            <div class="p-top-box"><div class="p-top-lbl"># Remorque / Trailer #</div><div class="p-top-val" id="pTrailer">—</div></div>
+            <div class="p-top-box"><div class="p-top-lbl">Date</div><div class="p-top-val" id="pDate">—</div></div>
+            <div class="p-top-box"><div class="p-top-lbl">Heure / Time</div><div class="p-top-val" id="pTime">—</div></div>
           </div>
 
           <div class="p-sec-title">Document d'expédition / Bill of lading</div>
@@ -791,7 +713,6 @@
     let activeTrip = null;
     let selectedStopId = null;
 
-    // Color rule for Actual Temp: 19–20 (and above) Blue, 18–19 Orange, <18 Red
     function getTempColorClass(temp) {
       if (temp === "" || temp === null || temp === undefined || isNaN(Number(temp))) return "";
       const t = Number(temp);
@@ -800,7 +721,6 @@
       return "t-red";
     }
 
-    // Parse fuel string ("Full", "3/4", "1/2", "7/8", "80%") to 0..100
     function parseFuelPercent(val) {
       if (!val) return 100;
       const s = String(val).trim().toLowerCase();
@@ -819,14 +739,11 @@
       return 100;
     }
 
-    // Realistic Rochester-style Analog Fuel Gauge SVG
     function buildFuelGaugeSVG(pct) {
-      // Map 0% -> -70 deg, 50% -> 0 deg, 100% -> +70 deg
       const angle = -70 + (pct / 100) * 140;
       return `<svg viewBox="0 0 110 110" width="76" height="76" xmlns="http://www.w3.org/2000/svg">
         <circle cx="55" cy="55" r="50" fill="#cbd5e1" stroke="#64748b" stroke-width="4"/>
         <circle cx="55" cy="55" r="43" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
-        <!-- Tick Marks -->
         <text x="19" y="45" font-size="11" font-weight="800" fill="#0f172a">E</text>
         <text x="31" y="29" font-size="8.5" font-weight="800" fill="#0f172a">1/4</text>
         <text x="48" y="23" font-size="8.5" font-weight="800" fill="#0f172a">1/2</text>
@@ -837,11 +754,9 @@
         <line x1="55" y1="28" x2="55" y2="34" stroke="#334155" stroke-width="2"/>
         <line x1="71" y1="34" x2="68" y2="39" stroke="#334155" stroke-width="2"/>
         <line x1="85" y1="50" x2="79" y2="48" stroke="#334155" stroke-width="2"/>
-        <!-- Fuel pump icon -->
         <rect x="49" y="72" width="12" height="16" rx="1.5" fill="#1e293b"/>
         <rect x="51" y="74" width="8" height="5" fill="#f8fafc"/>
         <path d="M61 75 Q66 75 66 80 L66 85 Q66 87 63 87" fill="none" stroke="#1e293b" stroke-width="1.8"/>
-        <!-- Rotating Needle -->
         <g transform="rotate(${angle} 55 55)">
           <polygon points="52.5,55 57.5,55 55,22" fill="#0f172a"/>
           <circle cx="55" cy="55" r="7" fill="#1e293b"/>
