@@ -234,9 +234,7 @@
     .status-toast { font-size: 0.82rem; font-weight: 700; color: var(--green); text-align: center; margin-top: 8px; min-height: 18px; }
     .hidden { display: none !important; }
 
-    /* =====================================================================
-       IN-APP PREVIEW & PRINT: EXACT TEAL WPL-FORM-013 (FIXED FOR iPad CHROME)
-    ===================================================================== */
+    /* IN-APP PREVIEW & PRINT: EXACT TEAL WPL-FORM-013 */
     #printPreviewModal {
       position: fixed; inset: 0; background: rgba(6, 24, 43, 0.94);
       z-index: 999; display: flex; flex-direction: column; padding: 12px;
@@ -315,7 +313,6 @@
     }
     .p-nir-line { border-bottom: 1px solid #0b2229; display: inline-block; width: 120px; height: 11px; }
 
-    /* Print Media: STRICT 1 FULL PAGE, CLEAN WHITE PAPER, NO CUTOFF */
     @media print {
       @page { size: letter portrait; margin: 0.2in; }
       html, body {
@@ -372,7 +369,7 @@
           </div>
           <div class="clock-box">
             <div class="clock-time" id="liveClock">--:--:--</div>
-            <div class="clock-date" id="liveDate">Dec 20, 2026</div>
+            <div class="clock-date" id="liveDate">Dec 21, 2026</div>
           </div>
         </div>
 
@@ -594,7 +591,7 @@
     </div>
   </div>
 
-  <!-- ==================== OFFICIAL PRINT PREVIEW & FORM (WPL-FORM-013) ==================== -->
+  <!-- OFFICIAL PRINT PREVIEW & FORM (WPL-FORM-013) -->
   <div id="printPreviewModal" class="hidden">
     <div class="preview-toolbar">
       <button class="btn btn-outline" style="width:auto;padding:10px 18px;" onclick="closePrintPreview()">✕ Close Preview</button>
@@ -716,7 +713,7 @@
     const IS_LOCKED_DISPATCH = params.get("view") === "dispatch";
     let currentMode = IS_LOCKED_DISPATCH ? "dispatch" : "driver";
 
-    let appData = { trips: [], stops: [], logs: [], photos: [], addressBook: [] };
+    let appData = { trips: [], stops: [], logs: [], photos: [], addressBook: [], latestTemp: null };
     let activeTrip = null;
     let selectedStopId = null;
 
@@ -813,7 +810,17 @@
         const res = await fetch(API_URL + "?action=getAll");
         const json = await res.json();
         if (!json.ok) throw new Error("API error");
-        appData = json.data || { trips: [], stops: [], logs: [], photos: [], addressBook: [] };
+
+        const d = json.data ? json.data : json;
+        appData = {
+          trips: d.trips || [],
+          stops: d.stops || [],
+          logs: d.logs || [],
+          photos: d.photos || [],
+          addressBook: d.addressBook || [],
+          latestTemp: (json.latestTemp !== undefined && json.latestTemp !== null) ? json.latestTemp : null
+        };
+
         activeTrip = (appData.trips || []).find(t => t.Status === "LIVE") || (appData.trips || [])[appData.trips.length - 1] || null;
         document.getElementById("diagSheet").innerText = "Connected";
         populateAddressBook();
@@ -867,13 +874,16 @@
         : `https://maps.google.com/?q=${encodeURIComponent(l.Location || "")}&t=k`;
       const coords = (l.Lat && l.Lng) ? `${Number(l.Lat).toFixed(4)}, ${Number(l.Lng).toFixed(4)}` : "";
       const tCls = getTempColorClass(l.Actual_Temp);
+      const dateTxt = l.Date ? String(l.Date).slice(0, 10) : "";
+      const timeTxt = l.Time ? (String(l.Time).includes("T") ? String(l.Time).split("T")[1].slice(0, 5) : String(l.Time).slice(0, 5)) : "";
+      const locTxt = l.Location || l.Trip_ID || "STANDBY";
       return `<div class="log-row">
         <div>
-          <a class="loc-link" href="${mapUrl}" target="_blank">📍 ${l.Location || "—"}</a>
+          <a class="loc-link" href="${mapUrl}" target="_blank">📍 ${locTxt}</a>
           ${coords ? `<div class="coords">${coords}</div>` : ""}
         </div>
-        <div style="font-size:0.78rem;color:#334155;">${l.Date || ""}</div>
-        <div style="font-size:0.78rem;color:#334155;">${(l.Time || "").toString().slice(0,5)}</div>
+        <div style="font-size:0.78rem;color:#334155;">${dateTxt}</div>
+        <div style="font-size:0.78rem;color:#334155;">${timeTxt}</div>
         <div class="temp-val ${tCls}">${l.Actual_Temp !== "" && l.Actual_Temp !== undefined ? Number(l.Actual_Temp).toFixed(1) : "—"}</div>
         <div class="fuel-cell">${l.Fuel || "—"}</div>
       </div>`;
@@ -914,7 +924,7 @@
         ? (Number(activeTrip.Set_Temp) > 0 ? "+" : "") + Number(activeTrip.Set_Temp).toFixed(1) + " °C"
         : "— °C";
       document.getElementById("sumSetTemp").innerText = setTxt;
-      document.getElementById("tripLiveText").innerText = activeTrip && activeTrip.Status === "LIVE" ? "LIVE Trip" : "ARCHIVED Trip";
+      document.getElementById("tripLiveText").innerText = activeTrip && activeTrip.Status === "LIVE" ? "LIVE Trip" : "STANDBY / ARCHIVED";
 
       if (activeTrip) {
         if (!document.getElementById("inTrailer").value) document.getElementById("inTrailer").value = activeTrip.Trailer || "";
@@ -927,14 +937,19 @@
       document.getElementById("summaryStopsBoxes").innerHTML = stops.length ? stops.map(renderStopBox).join("") : "";
       document.getElementById("stOrder").value = stops.length + 1;
 
-      const logs = activeTrip ? (appData.logs || []).filter(l => l.Trip_ID === activeTrip.Trip_ID) : [];
+      let logs = activeTrip ? (appData.logs || []).filter(l => l.Trip_ID === activeTrip.Trip_ID) : [];
+      if (!logs.length) logs = appData.logs || [];
       const latest = logs.length ? logs[logs.length - 1] : null;
+      const liveVal = (appData.latestTemp !== null && appData.latestTemp !== undefined)
+        ? appData.latestTemp
+        : (latest ? latest.Actual_Temp : null);
+
       document.getElementById("t2SetTemp").innerText = setTxt;
 
       const actEl = document.getElementById("t2ActTemp");
-      actEl.className = "sum-val big " + (latest ? getTempColorClass(latest.Actual_Temp) : "");
-      actEl.innerText = (latest && latest.Actual_Temp !== "")
-        ? (Number(latest.Actual_Temp) > 0 ? "+" : "") + Number(latest.Actual_Temp).toFixed(1) + " °C"
+      actEl.className = "sum-val big " + (liveVal !== null ? getTempColorClass(liveVal) : "");
+      actEl.innerText = (liveVal !== null && liveVal !== "")
+        ? (Number(liveVal) > 0 ? "+" : "") + Number(liveVal).toFixed(1) + " °C"
         : "— °C";
 
       const fuelRaw = (latest && latest.Fuel) ? latest.Fuel : (activeTrip && activeTrip.Start_Fuel ? activeTrip.Start_Fuel : "Full");
@@ -978,20 +993,25 @@
         document.getElementById("dispatchSealChip").innerText = "Seal —";
       }
 
-      const logs = trip ? (appData.logs || []).filter(l => l.Trip_ID === trip.Trip_ID) : [];
+      let logs = trip ? (appData.logs || []).filter(l => l.Trip_ID === trip.Trip_ID) : [];
+      if (!logs.length) logs = appData.logs || [];
       const latest = logs.length ? logs[logs.length - 1] : null;
-      const setT = latest ? latest.Set_Temp : (trip ? trip.Set_Temp : "");
-      if (setT !== "" && setT !== undefined) {
+      const liveVal = (appData.latestTemp !== null && appData.latestTemp !== undefined)
+        ? appData.latestTemp
+        : (latest ? latest.Actual_Temp : null);
+
+      const setT = (latest && latest.Set_Temp !== "N/A") ? latest.Set_Temp : (trip ? trip.Set_Temp : "");
+      if (setT !== "" && setT !== undefined && !isNaN(Number(setT))) {
         const n = Number(setT);
         document.getElementById("dispSetTemp").innerText = (n > 0 ? "+" : "") + n.toFixed(1) + " °C";
         document.getElementById("dispRange").innerText = `${(n - 2).toFixed(1)}°C – ${(n).toFixed(1)}°C`;
       }
       const dispActEl = document.getElementById("dispActTemp");
-      dispActEl.className = "temp-kpi-big " + (latest ? getTempColorClass(latest.Actual_Temp) : "");
-      if (latest && latest.Actual_Temp !== "") {
-        const a = Number(latest.Actual_Temp);
+      dispActEl.className = "temp-kpi-big " + (liveVal !== null ? getTempColorClass(liveVal) : "");
+      if (liveVal !== null && liveVal !== "") {
+        const a = Number(liveVal);
         dispActEl.innerText = (a > 0 ? "+" : "") + a.toFixed(1) + " °C";
-        document.getElementById("dispLastTime").innerText = `${latest.Date || ""} ${latest.Time || ""}`;
+        document.getElementById("dispLastTime").innerText = latest ? `${String(latest.Date || "").slice(0,10)} ${String(latest.Time || "").slice(0,8)}` : "Live";
       } else {
         dispActEl.innerText = "— °C";
       }
@@ -1179,24 +1199,20 @@
     loadAll();
     setInterval(loadAll, 60000);
   </script>
-  <!-- این دکمه را در index.html نزدیک دکمه‌های بالای صفحه یا کنار برچسب ARCHIVED Trip قرار بده -->
-<button type="button" id="btnDeleteTrip" onclick="deleteCurrentTrip()" style="background:#dc2626; color:#fff; border:none; padding:8px 14px; border-radius:8px; font-weight:600; cursor:pointer; margin-left:8px;">
-  🗑️ Delete / Clear Trip
-</button>
 
-<script>
-  function deleteCurrentTrip() {
-    const confirmDelete = confirm("آیا مطمئنی که می‌خواهی این تریپ (یا اطلاعات تستی/کنسل‌شده) را کامل پاک کنی؟");
-    if (!confirmDelete) return;
+  <button type="button" id="btnDeleteTrip" onclick="deleteCurrentTrip()" style="background:#dc2626; color:#fff; border:none; padding:8px 14px; border-radius:8px; font-weight:600; cursor:pointer; margin:12px;">
+    🗑️ Delete / Clear Trip
+  </button>
 
-    // پاک کردن اطلاعات ذخیره‌شده در حافظه مرورگر (LocalStorage)
-    localStorage.clear();
-    sessionStorage.clear();
-
-    alert("تریپ با موفقیت پاک شد! صفحه دوباره بارگذاری می‌شود.");
-    location.reload();
-  }
-</script>
-
+  <script>
+    function deleteCurrentTrip() {
+      const confirmDelete = confirm("آیا مطمئنی که می‌خواهی این تریپ (یا اطلاعات تستی/کنسل‌شده) را کامل پاک کنی؟");
+      if (!confirmDelete) return;
+      localStorage.clear();
+      sessionStorage.clear();
+      alert("تریپ با موفقیت پاک شد! صفحه دوباره بارگذاری می‌شود.");
+      location.reload();
+    }
+  </script>
 </body>
 </html>
