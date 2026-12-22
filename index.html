@@ -1179,5 +1179,24 @@
     loadAll();
     setInterval(loadAll, 60000);
   </script>
+  <!-- این دکمه را در index.html نزدیک دکمه‌های بالای صفحه یا کنار برچسب ARCHIVED Trip قرار بده -->
+<button type="button" id="btnDeleteTrip" onclick="deleteCurrentTrip()" style="background:#dc2626; color:#fff; border:none; padding:8px 14px; border-radius:8px; font-weight:600; cursor:pointer; margin-left:8px;">
+  🗑️ Delete / Clear Trip
+</button>
+
+<script>
+  function deleteCurrentTrip() {
+    const confirmDelete = confirm("آیا مطمئنی که می‌خواهی این تریپ (یا اطلاعات تستی/کنسل‌شده) را کامل پاک کنی؟");
+    if (!confirmDelete) return;
+
+    // پاک کردن اطلاعات ذخیره‌شده در حافظه مرورگر (LocalStorage)
+    localStorage.clear();
+    sessionStorage.clear();
+
+    alert("تریپ با موفقیت پاک شد! صفحه دوباره بارگذاری می‌شود.");
+    location.reload();
+  }
+</script>
+
 </body>
 </html>
